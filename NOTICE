@@ -1,0 +1,40 @@
+BelegBot
+Copyright (c) 2026 Stefan Diller
+
+Licensed under the MIT License. See LICENSE for details.
+
+Herkunft
+--------
+BelegBot beruht auf Code aus UniversalInvoiceMail von Lukas Geiger
+(MIT-Lizenz), übernommen ohne Git-Historie:
+
+  Repository: https://github.com/13upto200/UniversalInvoiceMail
+  Commit:     0ba815e
+
+Der ursprüngliche Copyright-Hinweis steht unverändert in LICENSE.
+
+Mitgelieferte Pakete (nur im gebauten Programm)
+-----------------------------------------------
+Das gebaute Programm enthält PySide6 6.12.1, Shiboken6 6.12.1 und Qt 6.12.1
+(The Qt Company Ltd. und Mitwirkende), unverändert genutzt unter der GNU Lesser
+General Public License Version 3 (LGPL-3.0-only):
+
+  Lizenztext: vollständig im Ordner _internal\lizenzen\Qt-PySide6
+              (LGPL-3.0.txt und GPL-3.0.txt), auch unter
+              https://www.gnu.org/licenses/lgpl-3.0.html
+              https://www.gnu.org/licenses/gpl-3.0.html
+  Quelltext:  https://code.qt.io/cgit/pyside/pyside-setup.git/
+              https://download.qt.io/official_releases/
+
+Qt und PySide6 liegen als eigene Dateien (DLL, PYD) im Ordner
+_internal\PySide6 und lassen sich dort durch eine geänderte, passende Fassung
+ersetzen. Das Untersuchen und Ändern des Programms für diesen Zweck ist
+erlaubt. Der Quelltext von BelegBot ist derzeit nicht öffentlich.
+
+Weitere Pakete und ihre Lizenzen (Texte im Ordner _internal\lizenzen):
+keyring, openpyxl, et_xmlfile, python-docx, truststore, jaraco.classes,
+jaraco.functools, jaraco.context, more-itertools (MIT), Pillow (MIT-CMU),
+lxml, pypdf, pywin32-ctypes, pycparser (BSD-3-Clause), certifi (MPL-2.0),
+dkimpy (zlib-artige Lizenz), dnspython (ISC), PyNaCl (Apache-2.0), cffi (MIT-0),
+typing_extensions und Python (PSF-2.0), PyInstaller-Startprogramm (GPL-2.0
+mit Ausnahme für gebaute Programme).
