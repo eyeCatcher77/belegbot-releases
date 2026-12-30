@@ -1,0 +1,28 @@
+# Inventarliste für die Veröffentlichung (leak_gate.py --veroeffentlichung). Was hier nicht steht, bricht sie ab.
+# Textdateien: erlaubte Endungen (als *.endung) und einzelne Dateien ohne übliche Endung.
+*.example
+*.iss
+*.json
+*.md
+*.ps1
+*.py
+*.spec
+*.svg
+*.toml
+*.txt
+*.xml
+*.yml
+.githooks/commit-msg
+.githooks/pre-commit
+.gitignore
+LICENSE
+NOTICE
+# Nicht lesbare Dateien (Bilder): SHA-256 und Pfad. Vor dem Eintragen das Bild ansehen.
+41d0570fbb72c3556f36aa6b3a387d77f36d5b167dde08cfa03939b137368bb0 assets/belegbot.ico
+b4c6bd22c7f11e23a87b7073a78458ae5f2e010217195b1c436790a8bc73e2a4 assets/belegbot.png
+bf5dfbbf0981a4e7db5bea68702d1968d155b8a6b3eab8a0222934dba875b88f belegbot-github.png
+f138e71baffb459343e66418a64f1a8b90779e03b73d929959542e6b81015cee bilder/ablauf.png
+c35ee2e8a4f298e917e7b9bc7fb8ccc774e2dadb10a3716a35680c51049124f6 bilder/assistent-postfach.png
+ffded8aa64fd7cd99b12a4d911887aa559fc85f95cf2a350e4d669d8081b0e4b bilder/entscheidung.png
+4cf7b83210f3b92c13a99126f08a08bd016405aef577ec2918d17895b51f6c50 bilder/probelauf.png
+9997f253533255aa2a279f3aecfa3dc0068272025ae49f250f77744d9e014e54 bilder/start.png

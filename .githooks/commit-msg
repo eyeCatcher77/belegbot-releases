@@ -1,0 +1,5 @@
+#!/bin/sh
+# Leak-Gate auf die Commit-Nachricht.
+PY=python
+[ -x .venv/Scripts/python.exe ] && PY=.venv/Scripts/python.exe
+exec "$PY" scripts/leak_gate.py --commit-msg "$1"

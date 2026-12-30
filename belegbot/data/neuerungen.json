@@ -1,0 +1,24 @@
+{
+  "versionen": [
+    {
+      "version": "0.20.0",
+      "datum": "2026-12-30",
+      "saetze": [
+        "BelegBot leitet Rechnungen bekannter Anbieter (mitgelieferte Vorlagen, abschaltbar) und von Absendern, die Sie festgelegt haben, automatisch an DATEV Unternehmen online weiter.",
+        "Der Quelltext von BelegBot ist jetzt öffentlich, die Adresse steht auf der Download-Seite.",
+        "An der Bedienung ändert sich mit dieser Version nichts."
+      ]
+    },
+    {
+      "version": "0.19.3",
+      "datum": "2026-12-30",
+      "saetze": [
+        "BelegBot leitet Rechnungen bekannter Anbieter (mitgelieferte Vorlagen, abschaltbar) und von Absendern, die Sie festgelegt haben, automatisch an DATEV Unternehmen online weiter.",
+        "Steht eine Rechnung nur als Text in der E-Mail, macht BelegBot daraus vorher ein PDF.",
+        "Bevor BelegBot zum ersten Mal etwas sendet, sehen Sie in einem Probelauf alle gefundenen Belege und entscheiden selbst.",
+        "Danach läuft BelegBot auf Wunsch unten rechts neben der Uhr weiter und sieht regelmäßig nach neuen Rechnungen.",
+        "BelegBot ist kostenlos, und der Entwickler erhält keine Daten von Ihnen."
+      ]
+    }
+  ]
+}

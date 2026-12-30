@@ -1,0 +1,31 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_temp/
+.ruff_cache/
+
+# Build
+build/
+dist/
+*.spec.bak
+
+# Mails, Belege, lokale Daten
+*.eml
+*.msg
+*.pdf
+!tests/fixtures/**/*.pdf
+config*.json
+*.log
+.env*
+
+# Private Schlüssel für Updates (scripts/update_schluessel.py), gehören nie ins Repo
+*.belegbotkey
+
+# Werkzeuge
+.claude/
+
+# Sperrliste des Leak-Gates (nur lokal; Vorlage .leak-deny.local.example)
+.leak-deny.local

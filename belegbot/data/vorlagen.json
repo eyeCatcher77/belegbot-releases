@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "stand": "2026-12-11",
+  "hinweis": "Vorlagen nach Absender-Domain (inkl. Subdomains) und Betreffwörtern. 'beleg' nennt die Quelle; 'ungeprüft' heißt: nicht aus einer echten Mail oder Herstellerangabe belegt. Automatisch gesendet wird ein Treffer nur mit gültiger DKIM-Signatur der Absender-Domain. Beiträge bitte nur mit Quelle.",
+  "rechnungswoerter": [
+    "Rechnung",
+    "Invoice",
+    "Receipt",
+    "Quittung",
+    "Beleg",
+    "Zahlungsbestätigung",
+    "Payment confirmed",
+    "Order Confirmation"
+  ],
+  "vorlagen": [
+    {
+      "id": "apple",
+      "name": "Apple",
+      "absender": [
+        {"domain": "email.apple.com", "beleg": "https://discussions.apple.com/thread/7715240"}
+      ],
+      "betreff": [
+        {"text": "Your receipt from Apple", "beleg": "https://discussions.apple.com/thread/253836342"},
+        {"text": "Deine Rechnung von Apple", "beleg": "ungeprüft"}
+      ]
+    },
+    {
+      "id": "paddle",
+      "name": "Paddle (Zahlungsdienst)",
+      "absender": [
+        {"domain": "paddle.com", "beleg": "https://paddle.com/support/which-emails-will-customers-receive/"}
+      ],
+      "betreff": [
+        {"text": "receipt", "beleg": "https://paddle.com/support/which-emails-will-customers-receive/"},
+        {"text": "Payment confirmed", "beleg": "https://www.paddle.com/help/manage/your-customers/which-emails-will-customers-receive-on-paddle-billing"}
+      ]
+    },
+    {
+      "id": "fastspring",
+      "name": "FastSpring (Zahlungsdienst)",
+      "absender": [
+        {"domain": "fastspring.com", "beleg": "https://hindenburg.uservoice.com/knowledgebase/articles/2020958-fastspring-support"}
+      ],
+      "betreff": [
+        {"text": "Order Confirmation", "beleg": "https://hindenburg.uservoice.com/knowledgebase/articles/2020958-fastspring-support"}
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe (Zahlungsdienst, nur Rückfall-Domain)",
+      "absender": [
+        {"domain": "stripe.com", "beleg": "https://docs.stripe.com/get-started/account/email-domain"}
+      ],
+      "betreff": [
+        {"text": "Receipt from", "beleg": "ungeprüft"}
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "absender": [{"domain": "google.com", "beleg": "ungeprüft"}],
+      "betreff": [
+        {"text": "Rechnung", "beleg": "ungeprüft"},
+        {"text": "Bestellung", "beleg": "ungeprüft"},
+        {"text": "Receipt", "beleg": "ungeprüft"},
+        {"text": "Quittung", "beleg": "ungeprüft"}
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "absender": [{"domain": "microsoft.com", "beleg": "ungeprüft"}],
+      "betreff": [
+        {"text": "Rechnung", "beleg": "ungeprüft"},
+        {"text": "Bestellung", "beleg": "ungeprüft"},
+        {"text": "Invoice", "beleg": "ungeprüft"}
+      ]
+    },
+    {
+      "id": "adobe",
+      "name": "Adobe",
+      "absender": [{"domain": "adobe.com", "beleg": "ungeprüft"}],
+      "betreff": [
+        {"text": "Rechnung", "beleg": "ungeprüft"},
+        {"text": "Invoice", "beleg": "ungeprüft"}
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "absender": [
+        {"domain": "amazon.de", "beleg": "ungeprüft"},
+        {"domain": "amazon.com", "beleg": "ungeprüft"}
+      ],
+      "betreff": [
+        {"text": "Rechnung", "beleg": "ungeprüft"},
+        {"text": "Invoice", "beleg": "ungeprüft"}
+      ]
+    },
+    {
+      "id": "telekom",
+      "name": "Telekom",
+      "absender": [{"domain": "telekom.de", "beleg": "ungeprüft"}],
+      "betreff": [{"text": "Rechnung", "beleg": "ungeprüft"}]
+    },
+    {
+      "id": "vodafone",
+      "name": "Vodafone",
+      "absender": [{"domain": "vodafone.de", "beleg": "ungeprüft"}],
+      "betreff": [{"text": "Rechnung", "beleg": "ungeprüft"}]
+    },
+    {
+      "id": "o2",
+      "name": "O2",
+      "absender": [{"domain": "o2online.de", "beleg": "ungeprüft"}],
+      "betreff": [{"text": "Rechnung", "beleg": "ungeprüft"}]
+    }
+  ]
+}

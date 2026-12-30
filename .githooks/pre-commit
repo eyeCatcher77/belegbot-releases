@@ -1,0 +1,5 @@
+#!/bin/sh
+# Leak-Gate auf die gestagten Dateien. Einrichten: git config core.hooksPath .githooks
+PY=python
+[ -x .venv/Scripts/python.exe ] && PY=.venv/Scripts/python.exe
+exec "$PY" scripts/leak_gate.py --staged

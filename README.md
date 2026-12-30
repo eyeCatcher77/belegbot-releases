@@ -46,6 +46,8 @@ Im ersten Probelauf sehen Sie, was BelegBot gefunden hat. Gesendet wird nur, was
 
 Sie legen auch fest, ab welchem Tag Rechnungen gesendet werden. Ältere bleiben unberührt, damit in DATEV nichts doppelt ankommt.
 
+Alle Einzelheiten zu Einstellungen, Betrieb und Fehlermeldungen stehen in [Technik und Einzelheiten](docs/TECHNIK.md).
+
 ## Das brauchen Sie
 
 - einen PC mit Windows 10 oder 11 (64 Bit) und Microsoft Edge
@@ -66,14 +68,18 @@ Schreiben Sie es gern unter [Issues](https://github.com/eyeCatcher77/belegbot-re
 
 **Dort kann jeder mitlesen.** Bitte keine Rechnungen, E-Mail-Adressen, Upload-Adressen, Passwörter oder Kundennamen eintragen, auch nicht auf Bildern.
 
+Eine Sicherheitslücke bitte nicht dort melden, sondern vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
+
 BelegBot entsteht in der Freizeit. Es gibt keinen Anspruch auf Support, und eine Antwort kann dauern.
 
 ## Haftung
 
 BelegBot ist kostenlos und wird ohne Gewähr bereitgestellt. Bitte prüfen Sie selbst, welche Belege an DATEV Unternehmen online übermittelt werden, und bewahren Sie die Original-E-Mails auf. BelegBot ersetzt keine Steuer- oder Rechtsberatung. Für Schäden durch unsachgemäße Nutzung, eine fehlerhafte eigene Einrichtung oder eigene Änderungen am Programm wird keine Haftung übernommen. Im Übrigen besteht eine Haftung nur im gesetzlich vorgeschriebenen Umfang, insbesondere bei Vorsatz und grober Fahrlässigkeit.
 
-## Lizenz und Datenschutz
+## Quelltext, Lizenz und Datenschutz
 
-MIT-Lizenz, siehe [LICENSE](LICENSE). BelegBot beruht auf UniversalInvoiceMail von Lukas Geiger. Hinweise zu den mitgelieferten Paketen stehen in [NOTICE](NOTICE), die Datenschutzerklärung in [DATENSCHUTZ.md](DATENSCHUTZ.md). In diesem Repository liegen nur die fertigen Programme, nicht der Quelltext.
+Der Quelltext, die fertigen Programme und die Updates liegen in diesem Repository. Wie Sie BelegBot selbst bauen, steht in [Technik und Einzelheiten](docs/TECHNIK.md#selbst-bauen).
+
+MIT-Lizenz, siehe [LICENSE](LICENSE). BelegBot beruht auf UniversalInvoiceMail von Lukas Geiger. Hinweise zu den mitgelieferten Paketen stehen in [NOTICE](NOTICE), die Datenschutzerklärung in [DATENSCHUTZ.md](DATENSCHUTZ.md).
 
 DATEV ist eine Marke der DATEV eG. BelegBot ist kein Produkt der DATEV eG.

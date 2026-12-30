@@ -1,0 +1,4 @@
+# Ausnahmen für pip-audit (scripts/pip_audit_check.py). Eine Zeile je Lücke:
+# <ID>  <Begründung, warum BelegBot nicht betroffen ist>. Eintrag löschen, sobald <Paket und Version> da ist.
+# Beispiel (kein echter Eintrag): GHSA-0000-0000-0000  betrifft nur den Server-Teil, BelegBot nutzt ihn nicht. Eintrag löschen, sobald Paket 1.2.3 da ist.
+CVE-2026-137940  Pillow 13.0.0, noch keine korrigierte Version: Absturz nur bei Division/Modulo in PIL.ImageMath; BelegBot nutzt nur Image und ImageOps. Eintrag löschen, sobald Pillow 13.1.0 da ist.

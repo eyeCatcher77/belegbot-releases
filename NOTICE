@@ -29,7 +29,8 @@ General Public License Version 3 (LGPL-3.0-only):
 Qt und PySide6 liegen als eigene Dateien (DLL, PYD) im Ordner
 _internal\PySide6 und lassen sich dort durch eine geänderte, passende Fassung
 ersetzen. Das Untersuchen und Ändern des Programms für diesen Zweck ist
-erlaubt. Der Quelltext von BelegBot ist derzeit nicht öffentlich.
+erlaubt. Der Quelltext von BelegBot steht unter
+https://github.com/eyeCatcher77/belegbot-releases
 
 Weitere Pakete und ihre Lizenzen (Texte im Ordner _internal\lizenzen):
 keyring, openpyxl, et_xmlfile, python-docx, truststore, jaraco.classes,

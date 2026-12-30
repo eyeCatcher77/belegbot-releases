@@ -1,6 +1,6 @@
 # Datenschutzerklärung für BelegBot
 
-Stand: 30.12.2026 (Version 0.19.3)
+Stand: 30.12.2026 (Version 0.20.0)
 
 ## Wer hinter BelegBot steht
 
@@ -28,7 +28,8 @@ BelegBot durchsucht das ganze verbundene Postfach. Verbinden Sie deshalb bitte k
 - **Ihr Mail-Anbieter:** Mails abrufen (IMAP) und Belege senden (SMTP). Die Zugangsdaten gehen nur an diese Server.
 - **DATEV:** erhält die gesendeten Belege per Mail über Ihren Mail-Anbieter. Was danach mit den Belegen geschieht, regeln DATEV und der Vertrag Ihres Unternehmens mit DATEV.
 - **Ihr DNS-Server:** Für die Echtheitsprüfung einer Rechnungsmail fragt BelegBot den öffentlichen Schlüssel des Absenders ab. Übermittelt werden nur die Domain des Absenders und der Name des Schlüssels.
-- **GitHub:** Einmal am Tag fragt BelegBot nach der neuesten Version. GitHub sieht dabei Ihre IP-Adresse, den Zeitpunkt und die Programmkennung „BelegBot“. Abschalten: Einstellungen, Reiter „Betrieb“, „Einmal am Tag nach Updates suchen“. Ein Update lädt BelegBot erst nach Ihrem Klick von dort.
+- **GitHub:** Einmal am Tag fragt BelegBot nach der neuesten Version. GitHub sieht dabei Ihre IP-Adresse, den Zeitpunkt und die Programmkennung „BelegBot“. Abschalten: Einstellungen, Reiter „Betrieb“, „Einmal am Tag nach Updates suchen“. Ein Update lädt BelegBot erst nach Ihrem Klick von dort. In der Fassung aus dem Microsoft Store entfällt diese Verbindung.
+- **Microsoft Store:** nur wenn Sie BelegBot von dort installiert haben. Installation und Updates übernimmt Windows; dafür gilt die Datenschutzerklärung von Microsoft. BelegBot selbst sendet nichts dorthin.
 - **Thunderbird-Verzeichnis (Mozilla):** nur wenn Sie „Eigene Domain online suchen“ anklicken. Übermittelt wird nur die Domain Ihrer Mailadresse.
 - **Hilfeseiten der Mail-Anbieter, Registrierung zum E-Rechnungspostfach bei DATEV und PayPal:** nur in Ihrem Browser und nur, wenn Sie den Link oder den Spendenknopf anklicken.
 
@@ -49,11 +50,15 @@ BelegBot durchsucht das ganze verbundene Postfach. Verbinden Sie deshalb bitte k
 
 Dazu kommen, wenn Sie es einschalten, ein Eintrag „Mit Windows starten“ und eine Aufgabe in der Windows-Aufgabenplanung. Beide enthalten nur den Aufruf des Programms.
 
+In der Fassung aus dem Microsoft Store gibt es diesen Eintrag und diese Aufgabe nicht; „Mit Windows starten“ gehört dort zum Paket. Neue Dateien aus `%APPDATA%` und `%LOCALAPPDATA%` legt Windows in einem eigenen Bereich für das Paket ab.
+
 Ihre Mails bleiben im Postfach. BelegBot löscht dort nichts.
 
 ## Löschen
 
 Bei der Deinstallation fragt BelegBot, ob die Einstellungen bleiben sollen. Wenn Sie die Einstellungen löschen, entfernt BelegBot auch das Versandprotokoll, die gespeicherten Belege, alle eigenen Kennwörter und die Zieladressen. Bereits gesendete Belege in DATEV und Mails in Ihrem Postfach bleiben davon unberührt.
+
+Die Fassung aus dem Microsoft Store kann beim Deinstallieren nicht nachfragen. Windows entfernt dann die Dateien im eigenen Bereich des Pakets. Kennwörter und Zieladressen bleiben in der Windows-Anmeldeinformationsverwaltung stehen, bis Sie sie dort löschen: Systemsteuerung, „Anmeldeinformationsverwaltung“, „Windows-Anmeldeinformationen“, Einträge mit „BelegBot“.
 
 ## Software anderer Hersteller
 

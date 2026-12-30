@@ -1,0 +1,8 @@
+# Sperrliste des Leak-Gates (Beispiel mit erfundenen Wörtern).
+# Kopie als .leak-deny.local im Repo-Wurzelordner anlegen; die Kopie ist per .gitignore ausgeschlossen.
+# In der CI denselben Inhalt als GitHub-Secret LEAK_DENY hinterlegen.
+# Ein Eintrag je Zeile, Groß-/Kleinschreibung egal. Einzelwörter gelten als ganzes Wort,
+# Einträge mit Leerzeichen oder Satzzeichen als Teilzeichenkette.
+musterfirma
+beispiel partner gmbh
+erfundenstadt
