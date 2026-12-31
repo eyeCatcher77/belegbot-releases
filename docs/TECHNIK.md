@@ -4,7 +4,7 @@
 
 BelegBot sendet Rechnungs-Mails automatisch an die Upload-Mail-Adresse von DATEV Unternehmen online (DUo). Rechnungen, die nur als Text in der Mail stehen (z. B. Abo-Rechnungen), wandelt er vorher in ein PDF um.
 
-Stand 0.20.1, Änderungen in [CHANGELOG.md](../CHANGELOG.md). Der kurze Einstieg mit Download steht auf der [Startseite](../README.md).
+Stand 0.20.2, Änderungen in [CHANGELOG.md](../CHANGELOG.md). Der kurze Einstieg mit Download steht auf der [Startseite](../README.md).
 
 ## Welches Postfach?
 
@@ -140,7 +140,7 @@ Rückläufer von DATEV (z. B. „sender address not authorized“ oder „keinen
 
 **Update-Hinweis (seit 0.14.0).** Eingerichtet ist die Suche seit 0.19.1. BelegBot sieht einmal am Tag nach, ob es eine neue Version gibt, nie während eines Abrufs oder Versands. Gibt es eine, steht oben in der Übersicht „Version X ist verfügbar“ mit „Herunterladen und installieren“ und „Später“; auch das Menü im Infobereich zeigt es. „Später“ blendet den Hinweis bis zur nächsten neuen Version aus. Klappt die Suche nicht, steht das nur im Protokoll.
 
-- Installiert wird nie von selbst: BelegBot lädt den Installer erst auf Klick, prüft Größe und Prüfsumme (SHA-256) und fragt dann „BelegBot wird beendet und die neue Version installiert. Fortfahren?“. Passt die Prüfsumme nicht, wird die Datei gelöscht und nicht gestartet. Nach dem Update startet BelegBot wieder so, wie es vorher lief.
+- Installiert wird nie von selbst: BelegBot lädt den Installer erst auf Klick, seit 0.20.2 nach einem erneuten Blick auf die neueste Version, prüft Größe und Prüfsumme (SHA-256) und fragt dann „BelegBot wird beendet und die neue Version installiert. Fortfahren?“. Passt die Prüfsumme nicht, wird die Datei gelöscht und nicht gestartet. Nach dem Update startet BelegBot wieder so, wie es vorher lief.
 - Abschalten: Einstellungen → Reiter „Betrieb“ → „Einmal am Tag nach Updates suchen“. „Jetzt nach Updates suchen“ daneben sucht sofort.
 - Seit 0.18.0 nimmt BelegBot ein Update nur an, wenn es mit einem fest eingebauten Schlüssel des Herausgebers unterschrieben ist. Wer nur die Veröffentlichungsseite übernimmt, kann damit kein fremdes Programm als Update verteilen, aber echte Updates zurückhalten. Die erste Installation von Hand schützt diese Unterschrift nicht.
 
@@ -248,7 +248,7 @@ BelegBot läuft nur auf dem eigenen Rechner. Er liest die eingerichteten Postfä
 
 - **Echtheitsprüfung** (seit 0.11.2): fragt beim eingestellten DNS-Server den Signaturschlüssel des Rechnungsabsenders ab; übermittelt werden nur dessen Domain und der Name des Schlüssels.
 - **Suche nach Servereinstellungen** („Eigene Domain online suchen“, nur auf Klick): übermittelt nur die Domain.
-- **Update-Suche** (seit 0.14.0): ruft höchstens einmal am Tag eine kleine Datei mit der neuesten Versionsnummer bei GitHub ab (`github.com/eyeCatcher77/belegbot-releases`). Das ist eine normale HTTPS-Anfrage mit der Programmkennung „BelegBot“, ohne Versionsnummer, Kennung des Rechners oder Angaben zu Ihnen; GitHub sieht wie bei jedem Aufruf Ihre IP-Adresse und den Zeitpunkt. Erst wenn Sie „Herunterladen und installieren“ wählen, lädt BelegBot den Installer von dort. Abschalten: Einstellungen → Reiter „Betrieb“ → „Einmal am Tag nach Updates suchen“.
+- **Update-Suche** (seit 0.14.0): ruft höchstens einmal am Tag eine kleine Datei mit der neuesten Versionsnummer bei GitHub ab (`github.com/eyeCatcher77/belegbot-releases`). Das ist eine normale HTTPS-Anfrage mit der Programmkennung „BelegBot“, ohne Versionsnummer, Kennung des Rechners oder Angaben zu Ihnen; GitHub sieht wie bei jedem Aufruf Ihre IP-Adresse und den Zeitpunkt. Erst wenn Sie „Herunterladen und installieren“ wählen, ruft BelegBot diese Datei noch einmal ab und lädt den Installer der neuesten Version von dort. Abschalten: Einstellungen → Reiter „Betrieb“ → „Einmal am Tag nach Updates suchen“.
 
 Kennwörter und Zieladressen liegen in der Windows-Anmeldeinformationsverwaltung; Einstellungen, Versandprotokoll und Zustand liegen als Dateien im Benutzerprofil (`%APPDATA%\BelegBot`) und enthalten keine Kennwörter.
 

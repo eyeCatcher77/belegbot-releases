@@ -1,6 +1,7 @@
 """Update-Hinweis (Stufe 2o, 2v): einmal am Tag nachsehen, ob es eine neue Version gibt, und sie auf Wunsch laden.
 
-Der einzige Internetabruf ist die feste Adresse ``VERSION_URL``; der Installer wird nur auf Klick geladen. Nur https mit
+Der einzige Internetabruf ist die feste Adresse ``VERSION_URL``; der Installer wird nur auf Klick geladen, nach einem
+zweiten Blick auf dieselbe Adresse (``neuestes``, 3e). Nur https mit
 Zertifikatsprüfung (``belegbot.tls``), jede Weiterleitung nur auf ``ERLAUBTE_HOSTS``. Gesendet wird nichts außer der
 normalen HTTP-Anfrage. Inhalte der Versionsdatei werden geprüft und nur angezeigt, nie ausgeführt.
 
@@ -363,11 +364,16 @@ def spaeter(version: str) -> None:
 
 
 class _SuchAbbruch(threading.Event):
-    """Gesetzt durch ``suche_abbrechen`` oder sobald irgendein BelegBot-Prozess abruft (Laufsperre)."""
+    """Gesetzt durch ``suche_abbrechen``, durch ``nutzer`` („Abbrechen“ im Download-Fenster) oder sobald irgendein
+    BelegBot-Prozess abruft (Laufsperre)."""
+
+    def __init__(self, nutzer: Optional[threading.Event] = None):
+        super().__init__()
+        self.nutzer = nutzer
 
     def is_set(self) -> bool:
         from belegbot import betrieb
-        return super().is_set() or betrieb.lauf_aktiv()
+        return super().is_set() or (self.nutzer is not None and self.nutzer.is_set()) or betrieb.lauf_aktiv()
 
 
 _suchen: "weakref.WeakSet[threading.Event]" = weakref.WeakSet()
@@ -390,21 +396,26 @@ def versionsdatei_holen(quelle: Quelle, abbruch: Optional[threading.Event] = Non
     return angebot_lesen(bytes(puffer), quelle)
 
 
-def suchen(von_hand: bool = False, jetzt: Optional[float] = None) -> Optional[Angebot]:
-    """Versionsdatei holen und prüfen. Gibt die neue Version zurück oder None (aktuell). Der Zeitpunkt wird vor dem
-    Abruf gespeichert: auch ein Fehlschlag zählt, es bleibt bei einem Abruf je 24 Stunden."""
+def _abrufen(jetzt: Optional[float] = None, nutzer: Optional[threading.Event] = None) -> Angebot:
+    """Versionsdatei holen und prüfen. Der Zeitpunkt wird vor dem Abruf gespeichert: auch ein Fehlschlag zählt, es
+    bleibt bei einem selbsttätigen Abruf je 24 Stunden."""
     _schluessel_noetig(QUELLE)
-    abbruch = _SuchAbbruch()
+    abbruch = _SuchAbbruch(nutzer)
     _suchen.add(abbruch)
     stand = stand_laden()
     stand.letzte_pruefung = time.time() if jetzt is None else jetzt
     stand_speichern(stand)
     try:
-        angebot = versionsdatei_holen(QUELLE, abbruch)
+        return versionsdatei_holen(QUELLE, abbruch)
     except UpdateFehler as exc:
         logger.log(logging.WARNING if isinstance(exc, UnterschriftFehler) else logging.INFO,
                    "Suche nach Updates nicht möglich: %s", _fuers_protokoll(exc))
         raise
+
+
+def suchen(von_hand: bool = False, jetzt: Optional[float] = None) -> Optional[Angebot]:
+    """Gibt die neue Version zurück oder None (aktuell)."""
+    angebot = _abrufen(jetzt)
     neu = ist_neuer(angebot.version, cfg.VERSION)
     stand = stand_laden()                                    # „Später“ kann inzwischen geklickt worden sein
     stand.angebot = angebot.umschlag if neu else None
@@ -413,6 +424,33 @@ def suchen(von_hand: bool = False, jetzt: Optional[float] = None) -> Optional[An
     stand_speichern(stand)
     logger.info("Suche nach Updates: %s", f"Version {angebot.version} ist verfügbar" if neu else "kein Update")
     return angebot if neu else None
+
+
+def neuestes(gemerkt: Angebot, abbruch: Optional[threading.Event] = None) -> Angebot:
+    """Klick auf „Herunterladen und installieren“ (3e): Der Hinweis kann bis zu 24 Stunden alt sein, deshalb noch einmal
+    nachsehen. Klappt das nicht oder ist das Ergebnis älter, bleibt es beim gemerkten Angebot; eine ungültige
+    Unterschrift bricht ab. Der Download prüft das Ergebnis wie immer selbst noch einmal."""
+    try:
+        _noch_gueltig(gemerkt)
+    except UpdateFehler as exc:
+        logger.warning("Update nicht geladen: %s", _fuers_protokoll(exc))
+        raise
+    try:
+        angebot = _abrufen(nutzer=abbruch)
+    except UnterschriftFehler:
+        raise
+    except UpdateFehler:                                     # steht schon im Protokoll
+        if abbruch is not None and abbruch.is_set():
+            raise
+        return gemerkt
+    if ist_neuer(gemerkt.version, angebot.version):
+        logger.info("Suche nach Updates: Version %s ist älter als das gemerkte Angebot", angebot.version)
+        return gemerkt
+    stand = stand_laden()
+    stand.angebot = angebot.umschlag
+    stand_speichern(stand)
+    logger.info("Suche nach Updates: Version %s wird geladen", angebot.version)
+    return angebot
 
 
 # ---------- Download und Start des Installers ----------

@@ -34,6 +34,7 @@ SCHALTER_ERKLAERUNG = ("BelegBot ruft dafür nur eine kleine Datei mit der neues
                        "Installiert wird nie ohne Ihre Zustimmung.")
 NICHT_EINGERICHTET = ("BelegBot sucht in dieser Version noch nicht selbst nach Updates: Der Prüfschlüssel fehlt noch, an dem "
                       "BelegBot echte Updates erkennt. Neue Versionen installieren Sie bis dahin bitte von Hand.")
+SUCHE_NEUESTE = "Die neueste Version wird gesucht …"
 SUCHE_FEHLER = "Die Suche hat gerade nicht geklappt. Bitte versuchen Sie es später noch einmal."
 DOWNLOAD_FEHLER = "Der Download hat gerade nicht geklappt. Bitte versuchen Sie es später noch einmal."
 
@@ -56,6 +57,7 @@ class Hintergrund(QObject):
     kommen im Hauptthread an; schließt sich das Fenster vorher, verfallen sie."""
     fertig = Signal(object, object)         # Ergebnis, Fehler (None = keiner)
     fortschritt = Signal(int)
+    gefunden = Signal(object)               # Angebot, das jetzt geladen wird
     _da = Signal(object, object)
 
     def __init__(self, func: Callable[["Hintergrund"], object]):
@@ -159,7 +161,8 @@ def _mb(menge: int) -> str:
 
 
 class DownloadDialog(QDialog):
-    """Lädt beim Öffnen und schließt sich mit geprüftem ``paket`` von selbst; Fehler bleiben im Fenster stehen."""
+    """Sucht beim Öffnen die neueste Version (3e), lädt sie und schließt sich mit geprüftem ``paket`` von selbst; Fehler
+    bleiben im Fenster stehen. ``angebot`` ist erst das gemerkte, dann das wirklich geladene."""
 
     def __init__(self, angebot: update.Angebot, parent=None):
         super().__init__(parent)
@@ -170,12 +173,11 @@ class DownloadDialog(QDialog):
         self.setWindowTitle(TITEL)
         self.setMinimumWidth(480)
         inhalt, fuss = dialog_aufbau(self)
-        self.lbl_text = describe(QLabel(f"Version {angebot.version} wird heruntergeladen …"), "Meldung",
-                                 object_name="update_text")
+        self.lbl_text = describe(QLabel(SUCHE_NEUESTE), "Meldung", object_name="update_text")
         self.lbl_text.setTextFormat(Qt.TextFormat.PlainText)
         self.lbl_text.setWordWrap(True)
         self.balken = describe(QProgressBar(), "Fortschritt", object_name="update_balken")
-        self.balken.setRange(0, angebot.groesse)
+        self.balken.setRange(0, 0)                             # Suche: läuft, ohne Stand
         self.balken.setTextVisible(False)
         self.lbl_stand = describe(QLabel(), "Stand", object_name="update_stand")
         for widget in (self.lbl_text, self.balken, self.lbl_stand):
@@ -185,7 +187,6 @@ class DownloadDialog(QDialog):
         self.btn_abbrechen = art(describe(QPushButton("Abbrechen"), "Abbrechen", object_name="update_abbrechen"), "ruhig")
         self.btn_abbrechen.clicked.connect(self.reject)
         fuss.addWidget(self.btn_abbrechen)
-        self._stand(0)
 
     def showEvent(self, event) -> None:  # noqa: N802 – Qt-Name
         super().showEvent(event)
@@ -193,15 +194,24 @@ class DownloadDialog(QDialog):
             angebot, abbruch = self.angebot, self.abbruch      # der Thread hält das Fenster nicht fest
 
             def laden(lader: Hintergrund) -> update.Paket:
-                paket = update.herunterladen(angebot, abbruch, lader.fortschritt.emit)
+                neuestes = update.neuestes(angebot, abbruch)
+                lader.gefunden.emit(neuestes)
+                paket = update.herunterladen(neuestes, abbruch, lader.fortschritt.emit)
                 if abbruch.is_set():                           # im letzten Augenblick abgebrochen
                     paket.entfernen()
                     raise update.Abgebrochen("Abgebrochen")
                 return paket
             self.lader = Hintergrund(laden)
+            self.lader.gefunden.connect(self._gefunden)
             self.lader.fortschritt.connect(self._stand)
             self.lader.fertig.connect(self._fertig)
             self.lader.starten()
+
+    def _gefunden(self, angebot: update.Angebot) -> None:
+        self.angebot = angebot
+        self.lbl_text.setText(f"Version {angebot.version} wird heruntergeladen …")
+        self.balken.setRange(0, angebot.groesse)
+        self._stand(0)
 
     def _stand(self, menge: int) -> None:
         self.balken.setValue(menge)
@@ -243,15 +253,19 @@ def frage_installieren(parent, _angebot: update.Angebot) -> bool:
 
 
 def laden_und_installieren(fenster, angebot: update.Angebot) -> None:
-    """Klick auf „Herunterladen und installieren“: laden, prüfen, fragen, erst dann Installer starten und beenden."""
+    """Klick auf „Herunterladen und installieren“: neueste Version suchen, laden, prüfen, fragen, erst dann Installer
+    starten und beenden."""
     if abruf_laeuft(fenster):
         hinweis_zeigen(fenster, TITEL, ABRUF_LAEUFT)
         return
     dialog = DownloadDialog(angebot, fenster)
-    if dialog.exec() != QDialog.DialogCode.Accepted or dialog.paket is None:
+    geladen = dialog.exec() == QDialog.DialogCode.Accepted and dialog.paket is not None
+    if dialog.angebot != angebot:           # inzwischen gibt es eine neuere Version: Hinweis in der Übersicht nachziehen
+        fenster.update_banner_erneuern()
+    if not geladen:
         return
     paket = dialog.paket
-    if not frage_installieren(fenster, angebot):
+    if not frage_installieren(fenster, dialog.angebot):
         paket.entfernen()
         return
     if abruf_laeuft(fenster):               # während der Rückfrage hat ein Abruf begonnen: nie mittendrin beenden

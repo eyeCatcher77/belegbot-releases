@@ -1,6 +1,15 @@
 {
   "versionen": [
     {
+      "version": "0.20.2",
+      "datum": "2026-12-31",
+      "saetze": [
+        "Beim Scrollen verstellt das Mausrad keine Einstellungen mehr.",
+        "Beim Aktualisieren lädt BelegBot jetzt immer gleich die neueste Version.",
+        "Im Einrichtungs-Assistenten ist der Knopf „Weiter“ jetzt immer deutlich zu sehen."
+      ]
+    },
+    {
       "version": "0.20.1",
       "datum": "2026-12-31",
       "saetze": [

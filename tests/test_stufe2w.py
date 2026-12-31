@@ -335,10 +335,10 @@ def test_test_package_needs_no_entry(tmp_path):
 
 # ---------- Version und Texte ----------
 def test_version():
-    assert cfg.VERSION == "0.20.1"
-    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.2"
+    assert 'version = "0.20.2"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.19.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.1" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
+    assert "Stand 0.20.2" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
 
 
 def test_release_guide_names_the_file():

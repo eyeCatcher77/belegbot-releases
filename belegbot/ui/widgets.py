@@ -11,9 +11,9 @@ from PySide6.QtGui import (
     QDesktopServices, QFont, QIcon, QPalette, QTextBlockFormat, QTextCharFormat, QTextCursor, QTextListFormat,
 )
 from PySide6.QtWidgets import (
-    QAbstractItemView, QDialog, QDialogButtonBox, QFrame, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QListWidget,
-    QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QStyledItemDelegate, QTableWidget, QTableWidgetItem,
-    QTextBrowser, QVBoxLayout, QWidget,
+    QAbstractItemView, QAbstractSpinBox, QComboBox, QDialog, QDialogButtonBox, QFrame, QGroupBox, QHBoxLayout,
+    QHeaderView, QLabel, QListWidget, QListWidgetItem, QMessageBox, QPushButton, QScrollArea, QStyledItemDelegate,
+    QTableWidget, QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget,
 )
 
 from belegbot import neuerungen
@@ -45,6 +45,8 @@ def apply_style(app, farbschema: str = theme.HELL) -> str:
     if getattr(app, "_belegbot_knopfbreite", None) is None and hasattr(app, "installEventFilter"):
         app._belegbot_knopfbreite = _KnopfBreite()
         app.installEventFilter(app._belegbot_knopfbreite)
+        app._belegbot_mausrad = _Mausrad()
+        app.installEventFilter(app._belegbot_mausrad)
     return theme.anwenden(app, farbschema, stylesheet)
 
 
@@ -82,6 +84,19 @@ class _KnopfBreite(QObject):
         if event.type() in self._ARTEN and isinstance(obj, QPushButton):
             if event.type() != QEvent.Type.Paint or obj.property("bb_text") != obj.text():
                 knopf_anpassen(obj)
+        return False
+
+
+class _Mausrad(QObject):
+    """App-weit (3e): Das Mausrad verstellt nie den Wert eines Auswahl-, Zahlen- oder Datumsfelds, auch nicht mit Fokus.
+
+    „Nicht angenommen“ heißt für Qt: weiter zum Elternfenster, also rollt die Seite darunter. Die aufgeklappte Liste ist
+    ein eigenes Fenster und lässt sich weiter mit dem Rad blättern."""
+
+    def eventFilter(self, obj, event) -> bool:
+        if event.type() == QEvent.Type.Wheel and isinstance(obj, (QComboBox, QAbstractSpinBox)):
+            event.ignore()
+            return True
         return False
 
 

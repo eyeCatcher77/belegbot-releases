@@ -156,7 +156,7 @@ class EinrichtungsAssistent(QDialog):
         self.btn_back.setAutoDefault(False)
         self.btn_back.clicked.connect(self.back)
         self.btn_next = describe(QPushButton("&Weiter"), "Weiter", object_name="assistent_next_button")
-        self.btn_next.setDefault(True)
+        self.btn_next.setAutoDefault(False)    # sonst nimmt Qt ihm beim Fokuswechsel den Standardknopf (3e)
         self.btn_next.clicked.connect(self.next)
         self.lbl_sperrgrund = rolle(describe(QLabel(""), "Was für „Weiter“ noch fehlt",
                                              object_name="assistent_sperrgrund"), "hinweis")
@@ -167,6 +167,7 @@ class EinrichtungsAssistent(QDialog):
         nav.addWidget(self.btn_back)
         nav.addWidget(self.btn_next)
         rechts.addWidget(fuss)
+        self.btn_next.setDefault(True)         # erst im Fenster: vorher merkt sich der Dialog den Standardknopf nicht (3e)
 
         self.index = self.start_index = self._start_index()
         self.show_step(self.start_index)

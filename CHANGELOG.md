@@ -1,5 +1,17 @@
 # Versionshinweise
 
+## 0.20.2 – 2026-12-31 (Stufe 3e, Mausrad, neueste Version beim Update, Knopf „Weiter“)
+
+**Beim Scrollen verstellt das Mausrad keine Einstellungen mehr.**
+
+### Berichtigt
+- Mausrad: Stand die Maus beim Scrollen über einem Auswahl-, Zahlen- oder Datumsfeld, änderte sich dessen Wert ohne Klick. In „Einstellungen“ → „Betrieb“ wurde das sofort gespeichert. Jetzt rollt überall nur noch die Seite weiter. Die aufgeklappte Liste einer Auswahl lässt sich weiter mit dem Rad blättern, die Tastatur wirkt wie bisher.
+- Einrichtungs-Assistent, auch bei „Weitere Firma hinzufügen“: Nach einem Mausklick auf „Weiter“ konnte der Knopf weiß statt blau sein, und die Eingabetaste löste ihn nicht mehr aus.
+
+### Geändert
+- „Herunterladen und installieren“ sieht zuerst nach, ob es inzwischen eine noch neuere Version gibt, und lädt dann diese. Der Hinweis in der Übersicht konnte bis zu 24 Stunden alt sein. Ist gerade keine Suche möglich, lädt BelegBot die angezeigte Version. Unterschrift, Prüfsumme und Größe werden geprüft wie bisher.
+- `DATENSCHUTZ.md` nennt die Nachfrage beim Klick und die Anleitung bei GitHub Pages.
+
 ## 0.20.1 – 2026-12-31 (Stufe 3d, Anleitung mit Bildern, fester Download-Link)
 
 **Auf der Projektseite gibt es jetzt eine Anleitung mit Bildern zum Durchklicken.** An der Bedienung von BelegBot ändert sich nichts.
@@ -12,7 +24,7 @@
 ### Intern
 - `scripts/release-paket.ps1` legt neben dem Installer eine gleiche Kopie `BelegBot-Setup-win64.exe` ab. `scripts/update_schluessel.py` bricht ab, wenn sie fehlt oder anders ist, und nennt sie im Befehl zum Hochladen. Die Update-Suche nutzt weiter den Namen mit Version.
 - `.gitattributes`: Git wandelt die Zeilenenden von `docs/index.html` nicht um, damit die Prüfsumme in der Freigabeliste passt.
-- Die Programmbilder der Anleitung und zwei Bilder der Startseite sind neu, alle mit denselben Musterdaten.
+- Die Programmbilder der Anleitung und ein Bild der Startseite sind neu, alle mit denselben Musterdaten.
 
 ## 0.20.0 – 2026-12-30 (Stufen 3a bis 3c, Microsoft Store vorbereitet, Quelltext öffentlich)
 

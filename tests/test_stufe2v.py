@@ -730,7 +730,7 @@ def test_guide_for_laymen_is_complete():
 
 
 def test_version():
-    assert cfg.VERSION == "0.20.1"
-    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.2"
+    assert 'version = "0.20.2"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.18.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.1" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
+    assert "Stand 0.20.2" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")

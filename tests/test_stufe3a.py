@@ -390,8 +390,8 @@ def test_liability_text_is_unchanged():
 
 
 def test_version():
-    assert cfg.VERSION == "0.20.1"
-    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.2"
+    assert 'version = "0.20.2"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.20.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.1" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
-    assert "(Version 0.20.1)" in (ROOT / "DATENSCHUTZ.md").read_text(encoding="utf-8")
+    assert "Stand 0.20.2" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
+    assert "(Version 0.20.2)" in (ROOT / "DATENSCHUTZ.md").read_text(encoding="utf-8")

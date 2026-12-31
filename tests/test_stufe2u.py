@@ -541,11 +541,11 @@ def test_release_script_asks_the_exe_in_its_own_data_folder(tmp_path, vorher):
 
 # ---------- Version und Texte ----------
 def test_version():
-    assert cfg.VERSION == "0.20.1"
-    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.2"
+    assert 'version = "0.20.2"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.17.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 def test_readme_explains_address_or_domain():
     text = (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
-    assert "Mail-Anbieter" in text and "volle Mailadresse" in text and "Stand 0.20.1" in text
+    assert "Mail-Anbieter" in text and "volle Mailadresse" in text and "Stand 0.20.2" in text
