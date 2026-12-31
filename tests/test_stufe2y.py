@@ -401,8 +401,8 @@ def test_liability_text_and_version_id_are_unchanged():
 
 
 def test_version_and_first_entry():
-    assert cfg.VERSION == "0.20.0"
-    assert 'version = "0.20.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.1"
+    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.19.3" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.0" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
+    assert "Stand 0.20.1" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
     assert neuerungen.laden()[-1].version == "0.19.3"

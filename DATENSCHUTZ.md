@@ -1,6 +1,6 @@
 # Datenschutzerklärung für BelegBot
 
-Stand: 30.12.2026 (Version 0.20.0)
+Stand: 31.12.2026 (Version 0.20.1)
 
 ## Wer hinter BelegBot steht
 
@@ -9,6 +9,8 @@ BelegBot ist ein kostenloses Programm unter der MIT-Lizenz. Herausgeber: „Bele
 Kontakt: belegbot@mail.de (nur für Datenschutzfragen, kein Support)
 
 Diese Adresse ist kein technischer Support. Fragen zur Bedienung oder zu Fehlern werden dort nicht beantwortet.
+
+Wenn Sie an belegbot@mail.de schreiben, werden Ihre Adresse und Ihre Nachricht nur zur Beantwortung verwendet und danach gelöscht.
 
 ## Das Wichtigste
 

@@ -228,7 +228,8 @@ def test_registration_address_is_a_constant():
 # ---------- Datenschutz-Kontakt ----------
 def test_privacy_contact_is_set_and_no_support(qapp):
     datei = (ROOT / "DATENSCHUTZ.md").read_text(encoding="utf-8")
-    assert PLATZHALTER not in datei and datei.count(KONTAKT) == 1
+    assert PLATZHALTER not in datei and datei.count(KONTAKT) == 2                         # Kontakt und Löschsatz
+    assert datei.count(f"Kontakt: {KONTAKT} (") == datei.count(f"Wenn Sie an {KONTAKT} schreiben, ") == 1
     dialog = widgets.DatenschutzDialog()                                                  # „Über“ und Assistent
     for text in (datei, dialog.text.toPlainText()):
         zeile = next(z for z in text.splitlines() if KONTAKT in z)

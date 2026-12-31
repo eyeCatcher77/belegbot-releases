@@ -41,6 +41,7 @@ OPSLIMIT_MIN, MEMLIMIT_MIN = argon2id.OPSLIMIT_MIN, argon2id.MEMLIMIT_MIN
 OPSLIMIT_MAX, MEMLIMIT_MAX = 20, 4 * 1024**3                          # eine veränderte Datei soll den PC nicht lahmlegen
 ZIEL_REPO = "eyeCatcher77/belegbot-releases"
 ANGABEN, VERSIONSDATEI, TESTPAKET = "angaben.json", "version.json", "TESTPAKET.txt"
+KOPIE = "BelegBot-Setup-win64.exe"          # gleicher Installer für den festen Download-Link, nicht für die Update-Suche
 
 
 class Abbruch(Exception):
@@ -151,7 +152,7 @@ def _quelle() -> update.Quelle:
 
 
 def _installer_pruefen(ordner: Path, angebot: update.Angebot) -> Path:
-    """Name, Adresse, Größe und selbst gerechnete Prüfsumme müssen zu den Angaben passen."""
+    """Name, Adresse, Größe und selbst gerechnete Prüfsumme müssen zu den Angaben passen, die Kopie zum Installer."""
     name = f"BelegBot-Setup-{angebot.version}.exe"
     if angebot.installer_url != f"{_quelle().installer_anfang}v{angebot.version}/{name}":
         raise Abbruch(f"Die Download-Adresse passt nicht zu Version {angebot.version}: {angebot.installer_url}")
@@ -162,6 +163,12 @@ def _installer_pruefen(ordner: Path, angebot: update.Angebot) -> Path:
         summe = hashlib.file_digest(datei, "sha256").hexdigest()
     if summe != angebot.sha256 or installer.stat().st_size != angebot.groesse:
         raise Abbruch(f"Der Installer passt nicht zu den Angaben (SHA-256 {summe}). Bitte das Paket neu bauen.")
+    kopie = ordner / KOPIE
+    if not kopie.is_file():
+        raise Abbruch(f"Die Kopie für den festen Download-Link fehlt: {kopie}. Bitte das Paket neu bauen.")
+    with open(kopie, "rb") as datei:
+        if hashlib.file_digest(datei, "sha256").hexdigest() != angebot.sha256:
+            raise Abbruch(f"{KOPIE} ist nicht gleich {name}. Bitte das Paket neu bauen.")
     return installer
 
 
@@ -208,7 +215,7 @@ def unterschreiben(datei: str, ordner: Path) -> None:
     print("Unterschrieben und wie in BelegBot geprüft: " + str(ziel))
     print("Nicht ausgeführt - von Hand hochladen (Anleitung: docs\\RELEASE.md):")
     v = angebot.version
-    print(f"  gh release create v{v} '{installer}' '{ziel}' --repo {ZIEL_REPO} --title 'BelegBot {v}' "
+    print(f"  gh release create v{v} '{installer}' '{ordner / KOPIE}' '{ziel}' --repo {ZIEL_REPO} --title 'BelegBot {v}' "
           f"--notes 'BelegBot {v}' --latest")
 
 

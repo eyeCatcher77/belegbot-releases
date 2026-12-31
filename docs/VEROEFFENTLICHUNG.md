@@ -6,6 +6,8 @@ Das Skript `scripts\veroeffentlichen.ps1` klont nicht, pusht nicht und legt nich
 
 In den Beispielen liegt das Projekt in `C:\Projekte\BelegBot` und der Klon des öffentlichen Repositorys in `C:\Projekte\belegbot-releases`.
 
+**Nie direkt im öffentlichen Repository ändern.** Solche Änderungen gehen beim nächsten Export verloren, weil er den ganzen Inhalt ersetzt. Ist es doch passiert, zuerst jede Änderung ins private Repository übernehmen und erst danach übertragen.
+
 ## Vorher prüfen
 
 | # | Prüfung | Befehl oder Ort | erwartet |
@@ -31,9 +33,9 @@ In den Beispielen liegt das Projekt in `C:\Projekte\BelegBot` und der Klon des �
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File C:\Projekte\BelegBot\scripts\veroeffentlichen.ps1 -Klon C:\Projekte\belegbot-releases -Commit HEAD
    ```
-3. Ansehen, was neu, geändert und entfernt ist. Das Skript zeigt die Liste und nennt den Befehl. Der Commit ersetzt den ganzen Inhalt des Klons: Was dort zusätzlich lag, wird entfernt.
+3. Ansehen, was neu, geändert und entfernt ist. Das Skript zeigt die Liste und nennt den Befehl. Der Commit ersetzt den ganzen Inhalt des Klons: Was dort zusätzlich lag, wird entfernt. Steht in der Liste ein `D` oder `M`, das niemand erwartet, wurde wahrscheinlich dort direkt geändert: nicht pushen, sondern zuerst ins private Repository übernehmen.
 4. Den ausgegebenen Befehl `git -C … push origin main` ausführen.
-5. Das Release auf diesen Commit setzen: [RELEASE.md](RELEASE.md), „Je Version“, ab Schritt 8.
+5. Sofort danach das Release auf diesen Commit setzen: [RELEASE.md](RELEASE.md), „Je Version“, Schritt 9. Bis dahin geht der Download-Link auf Startseite und Anleitung nur, wenn das vorige Release schon `BelegBot-Setup-win64.exe` enthält.
 
 Gefällt der Commit nicht und ist er noch nicht gepusht, den Ordner des Klons löschen und neu klonen.
 

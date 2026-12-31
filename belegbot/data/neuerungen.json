@@ -1,6 +1,15 @@
 {
   "versionen": [
     {
+      "version": "0.20.1",
+      "datum": "2026-12-31",
+      "saetze": [
+        "Auf der Projektseite gibt es jetzt eine Anleitung mit Bildern zum Durchklicken.",
+        "Der Datenschutzhinweis sagt jetzt auch, was mit E-Mails an die Kontaktadresse geschieht.",
+        "An der Bedienung ändert sich mit dieser Version nichts."
+      ]
+    },
+    {
       "version": "0.20.0",
       "datum": "2026-12-30",
       "saetze": [

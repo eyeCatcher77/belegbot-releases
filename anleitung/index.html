@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelegBot – Anleitung</title>
+<meta name="description" content="Bebilderte Anleitung: BelegBot installieren, einrichten, aktualisieren und entfernen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#15171b);--panel:light-dark(#ffffff,#1f232a);--ink:light-dark(#1b1d21,#eceae6);--mute:light-dark(#5d6168,#a5a9b0);--line:light-dark(#dcd8d1,#343a44);--blue:light-dark(#1f4e8c,#6fa1e6);--blue-ink:#fff;--mark:#ff7a1a;--soft:light-dark(#e6edf7,#22304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+header .in{max-width:1240px;margin:auto;padding:22px 20px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:10px;background:#fff2;display:grid;place-items:center;flex:none}
+header h1{font-size:clamp(26px,4vw,40px)}
+header p{margin:4px 0 0;opacity:.85}
+.draft{margin-left:auto;font-size:13px;background:#fff2;padding:4px 10px;border-radius:99px}
+</style>
+<header><div class="in">
+  <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+  <div><h1>BelegBot: Anleitung</h1><p>Klicken Sie sich Schritt für Schritt durch.</p></div>
+  <span class="draft">Bilder mit Musterdaten. Die Bilder vom Installer stammen aus einer früheren Version.</span>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+nav ol{list-style:none;margin:0;padding:0}
+nav .kap{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+nav .kap:first-child{margin-top:0}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;min-height:40px}
+nav button .n{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+nav button.done .n{background:#2f7d4f;color:#fff}
+nav button[aria-current=step]{background:var(--soft);font-weight:700}
+nav button[aria-current=step] .n{background:var(--blue);color:var(--blue-ink)}
+.stage{display:grid;gap:16px}
+.shot{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 6px 24px #0001}
+.shot.klein{max-width:600px;margin-inline:auto}
+.shot.schmal{max-width:420px;margin-inline:auto}
+.shot.mittel{max-width:684px;margin-inline:auto}
+.marke{position:absolute;border:3px solid var(--mark);border-radius:8px;pointer-events:none}
+.marke b{position:absolute;right:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-size:14px;line-height:24px;text-align:center}
+.laden{display:grid;place-items:center;text-align:center;padding:56px 24px;gap:14px}.laden a{display:inline-block;background:var(--blue);color:var(--blue-ink);font-weight:700;font-size:20px;text-decoration:none;padding:16px 28px;border-radius:12px}.laden small{color:var(--mute);font-size:15px}
+.dlg{margin:32px auto;max-width:460px;background:#1f4e8c;color:#fff;border-radius:10px;padding:26px 28px;display:grid;gap:14px}.dlg strong{font-size:22px;line-height:1.2}.dlg .kl{justify-self:start;text-decoration:underline}.dlg .kn{justify-self:end;border:2px solid #fff;padding:8px 18px;border-radius:6px;font-weight:600}.dlg i{font-style:normal;background:var(--mark);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-weight:700;font-size:14px;margin-right:8px}.unter{text-align:center;color:var(--mute);font-size:14px;margin:0 0 22px}
+footer{max-width:1240px;margin:auto;padding:8px 20px 32px;color:var(--mute);font-size:15px}footer a{color:var(--blue)}
+.shot img{display:block;width:100%;height:auto}
+.hot{position:absolute;border:3px solid var(--mark);border-radius:10px;background:#ff7a1a22;animation:puls 1.6s infinite}
+.hot::after{content:"Hier klicken";position:absolute;right:0;bottom:calc(100% + 6px);background:var(--mark);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 #ff7a1a66}50%{box-shadow:0 0 0 10px #ff7a1a00}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card a{color:var(--blue)}
+.card .wo{font-size:14px;color:var(--mute)}
+.card h2{font-size:clamp(24px,3vw,32px);margin:4px 0 10px}
+.card p{margin:0 0 10px;max-width:70ch}
+.tipp{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:6px;max-width:70ch}
+.tipp b{color:var(--blue)}
+.warn{background:light-dark(#fdecec,#3a1d1f);border-left:4px solid light-dark(#b42318,#f97066);border-radius:10px;padding:10px 14px;margin:6px 0;max-width:70ch;color:light-dark(#7a1a12,#fecdca)}
+.warn b{color:inherit}
+.leg{display:grid;gap:6px;margin:8px 0 10px;padding:0;list-style:none}
+.leg li{display:flex;gap:10px;align-items:baseline}
+.leg span{flex:none;font-weight:700;width:90px}
+.nav2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav2 button{min-height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600}
+.nav2 .vor{background:var(--blue);border-color:var(--blue);color:var(--blue-ink);margin-left:auto}
+.nav2 button:disabled{opacity:.45;cursor:default}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:1 1 120px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+</style>
+<main>
+  <nav aria-label="Schritte"><ol id="liste"></ol></nav>
+  <section class="stage" aria-live="polite">
+    <div class="shot" id="shot"></div>
+    <div class="card">
+      <div class="wo" id="wo"></div>
+      <h2 id="titel"></h2>
+      <div id="text"></div>
+      <div class="nav2" style="margin-top:14px">
+        <button id="zur">Zurück</button>
+        <div class="bar" aria-hidden="true"><i id="fort"></i></div>
+        <button id="vor" class="vor">Weiter</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Keine offizielle DATEV-Software. BelegBot ist ein privates Hobbyprojekt, kostenlos und ohne Gewähr. DATEV ist eine Marke der DATEV eG. <a href="https://github.com/eyeCatcher77/belegbot-releases">Projektseite</a> · <a href="https://github.com/eyeCatcher77/belegbot-releases/blob/main/DATENSCHUTZ.md">Datenschutz des Programms</a></footer>
+
+<script>
+{
+const W={l:84.6,t:91.7,w:12.1,h:6.3}; // "Weiter" im Assistenten
+const I={l:67.9,t:92.2,w:15,h:5.8}; // Hauptknopf im Setup
+const S=[
+ {k:"Installieren",t:"Installer herunterladen",html:"<div class='laden'><a href='https://github.com/eyeCatcher77/belegbot-releases/releases/latest/download/BelegBot-Setup-win64.exe'>⬇ BelegBot für Windows herunterladen</a><small>Windows 10 oder 11 (64 Bit), rund 48 MB</small></div>",p:"<p>Laden Sie BelegBot herunter und öffnen Sie die Datei mit einem Doppelklick. Sie liegt meist im Ordner <b>Downloads</b>. Administratorrechte brauchen Sie nicht.</p>"},
+ {k:"Installieren",t:"Windows-Hinweis bestätigen",html:"<div class='dlg'><strong>Der Computer wurde durch Windows geschützt</strong><span class='kl'><i>1</i>Weitere Informationen</span><span class='kn'><i>2</i>Trotzdem ausführen</span></div><p class='unter'>Vereinfachte Darstellung, kein echtes Bildschirmfoto</p>",p:"<p>Windows kennt BelegBot noch nicht und zeigt eventuell den blauen Hinweis <b>„Der Computer wurde durch Windows geschützt“</b>.</p><p>Klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</p><div class='tipp'><b>Warum?</b> Der Installer hat kein kostenpflichtiges Zertifikat. Laden Sie BelegBot deshalb nur von der <a href='https://github.com/eyeCatcher77/belegbot-releases' target='_blank' rel='noopener noreferrer'>BelegBot-Seite auf GitHub</a> herunter.</div>"},
+ {k:"Installieren",t:"Desktop-Symbol wählen",klein:1,img:"50-setup-symbol",hs:I,p:"<p>Lassen Sie das Häkchen bei <b>„Desktop-Symbol erstellen“</b> gesetzt. So finden Sie BelegBot später schnell wieder. Danach auf <b>„Weiter“</b>.</p>"},
+ {k:"Installieren",t:"Installation starten",klein:1,img:"51-setup-bereit",hs:I,p:"<p>Klicken Sie auf <b>„Installieren“</b>. Das dauert nur kurz.</p>"},
+ {k:"Installieren",t:"Installation abschließen",klein:1,img:"52-setup-fertig",hs:I,p:"<p>Lassen Sie das Häkchen <b>„BelegBot starten“</b> gesetzt und klicken Sie auf <b>„Fertigstellen“</b>. Dann öffnet sich gleich die Einrichtung.</p>"},
+ {k:"Einrichten",t:"Willkommen",img:"60-assistent-willkommen",hs:{l:28.4,t:60.9,w:2.9,h:4.1},p:"<p>Lesen Sie den Haftungshinweis und setzen Sie das Häkchen <b>„Ich habe den Hinweis gelesen“</b>. Danach geht es mit <b>„Weiter“</b> zum nächsten Schritt.</p><div class='tipp'>Sie können jederzeit abbrechen – beim nächsten Start geht es an derselben Stelle weiter.</div>"},
+ {k:"Einrichten",t:"Kennwort (freiwillig)",img:"61-assistent-kennwort",hs:W,p:"<p>Hier können Sie die technischen Einstellungen mit einem Kennwort schützen. Das ist freiwillig – für den Alltag brauchen Sie es nicht. Wählen Sie dann <b>„Nein, ohne Kennwort“</b>. Das lässt sich später ändern.</p>"},
+ {k:"Einrichten",t:"Firma",img:"62-assistent-firma",hs:W,p:"<p>Geben Sie den Namen Ihrer Firma ein. Haben Sie mehrere Firmen mit eigenem DATEV-Bestand, legen Sie die weiteren später unter „Weitere Firma hinzufügen“ an.</p>"},
+ {k:"Einrichten",t:"Postfach",img:"63-assistent-postfach",hs:W,p:"<div class='warn' role='note'><b>⚠ Bitte kein privates Postfach.</b> Sonst können auch private Rechnungen bei Ihrer Steuerkanzlei landen. Am besten nehmen Sie ein eigenes Postfach nur für Rechnungen, zum Beispiel <b>rechnung@</b>, <b>rechnungen@</b> oder <b>invoice@</b> Ihrer Firma.</div><p>Setzen Sie das Häkchen, tragen Sie die Mailadresse und das Passwort ein und klicken Sie auf <b>„Verbindung testen“</b>. BelegBot erkennt die Server meist selbst.</p><div class='tipp'><b>Stolperstein App-Passwort:</b> Viele Anbieter (z. B. GMX, web.de, Gmail, T-Online) verlangen statt Ihres normalen Passworts ein eigenes <b>App-Passwort</b>. Klappt der Test nicht, zeigt BelegBot den passenden Hilfe-Link Ihres Anbieters.</div>"},
+ {k:"Einrichten",t:"Zieladressen aus DATEV",img:"64-assistent-ziel",hs:W,p:"<p>Hier kommt Ihre <b>Upload-Mail-Adresse von DATEV</b> hinein. Pflicht ist die Adresse für den Rechnungseingang.</p><div class='tipp'><b>Wo finde ich die Adresse?</b> In DATEV Unternehmen online unter <b>Upload Mail</b> (Zieladressen für Belegtypen). Kopieren Sie sie von dort und fügen Sie sie hier ein.</div><div class='tipp'><b>Upload Mail noch nicht eingerichtet?</b> DATEV erklärt das Schritt für Schritt: <a href='https://wissensplattform.apps.datev.de/help/document/1007550' target='_blank' rel='noopener noreferrer'>Anleitung „DATEV Upload Mail einrichten und konfigurieren“ (Dok.-Nr. 1007550)</a> und als <a href='https://datev.readyplace.net/public/tutorial/5fbce7ae212129006ede3d12?step=0' target='_blank' rel='noopener noreferrer'>Klick-Tutorial von DATEV</a>.</div>"},
+ {k:"Einrichten",t:"Zweite Adresse: E-Rechnungspostfach (freiwillig)",mittel:1,img:"69-erechnungspostfach",hs:{l:67.6,t:93.9,w:11.9,h:5.1},m:[{l:4.1,t:45.9,w:55.5,h:3.6},{l:25.6,t:66.6,w:68,h:4.6},{l:4.6,t:75.6,w:30.8,h:5.1}],p:"<p>Neben der Upload-Mail-Adresse gibt es eine zweite DATEV-Adresse: die Ihres <b>DATEV E-Rechnungspostfachs</b>. Sie brauchen sie für E-Rechnungen, die nur als <b>XML-Datei</b> kommen (zum Beispiel XRechnung).</p><div class='warn' role='note'><b>⚠ Wichtig: Upload Mail nimmt solche Dateien nicht an.</b></div><p>Ist das E-Rechnungspostfach eingetragen, schickt BelegBot reine XML-Rechnungen einzeln dorthin. Ohne es landen sie in der Liste <b>„bitte manuell hochladen“</b>. PDF-Rechnungen, auch ZUGFeRD, gehen weiter über Upload Mail.</p><p><b>So tragen Sie es ein:</b> auf der Firmenkachel <b>„Bearbeiten“</b> anklicken und nach unten blättern.</p><ol><li>Häkchen bei <b>„XML-Rechnungen an das E-Rechnungspostfach senden“</b> setzen.</li><li>Adresse Ihres E-Rechnungspostfachs einfügen.</li><li>Mit <b>„Test-XRechnung senden“</b> prüfen, ob sie stimmt.</li></ol><p>Zum Schluss auf <b>„OK“</b>. Das geht auch schon bei der Einrichtung, im Schritt Zieladressen.</p><div class='tipp'><b>Noch kein E-Rechnungspostfach?</b> Registrieren Sie Ihr Unternehmen einmalig auf der <a href='https://e-rechnungsplattform.apps.datev.de/register' target='_blank' rel='noopener noreferrer'>DATEV E-Rechnungsplattform</a>. Dafür brauchen Sie ein DATEV-Konto; zur Identifizierung des Unternehmers ist einmalig der Ausweis nötig. Danach das E-Rechnungspostfach aktivieren und mit DATEV Unternehmen online verbinden. Die Registrierung und der Empfang über das Postfach sind kostenfrei.</div>"},
+ {k:"Einrichten",t:"Absender",img:"65-assistent-absender",hs:W,p:"<p>BelegBot bringt Vorlagen für bekannte Anbieter mit. Das Häkchen dafür ist schon gesetzt, Sie können es so lassen.</p><p>Mit <b>„Absender-Übersicht öffnen …“</b> geben Sie weitere Absender aus Ihrem Postfach frei. Das geht auch später.</p>"},
+ {k:"Einrichten",t:"Probelauf starten",img:"66-assistent-probelauf",hs:{l:26.7,t:61.6,w:18.4,h:6.3},p:"<p>Wählen Sie, ab wann Rechnungen gesendet werden sollen – ältere sendet BelegBot nie, so entstehen keine doppelten Belege in DATEV.</p><p>Klicken Sie dann auf <b>„Probelauf starten“</b>. Noch wird nichts gesendet.</p>"},
+ {k:"Einrichten",t:"Probelauf prüfen",img:"32-probelauf",hs:{l:71.3,t:93.4,w:16,h:5},p:"<p>BelegBot zeigt alle gefundenen Mails. Gesendet wird nur, was angehakt ist. Mit <b>„Vorschau“</b> sehen Sie jedes PDF.</p><ul class='leg'><li><span>Neu</span>eine Rechnung, angehakt – geht an DATEV</li><li><span>Vorschlag</span>vermutlich eine Rechnung, aber nicht sicher – nur wenn Sie den Haken setzen</li><li><span>Beigabe</span>keine Rechnung (z. B. AGB, Auftragsbestätigung, Mahnung) – wird nie gesendet</li></ul><p>Passt alles, klicken Sie auf <b>„Ausgewählte senden“</b>.</p>"},
+ {k:"Einrichten",t:"Betrieb",img:"67-assistent-betrieb",hs:W,p:"<p>Legen Sie fest, ob BelegBot mit Windows startet und im Infobereich (unten rechts neben der Uhr) mitläuft. Das ist empfohlen: Dann sieht BelegBot tagsüber alle 30 Minuten nach neuen Rechnungen.</p>"},
+ {k:"Einrichten",t:"Fertig",img:"68-assistent-fertig",hs:{l:85.1,t:91.7,w:11.6,h:6.3},p:"<p>Die Einrichtung ist abgeschlossen. Mit <b>„Fertig“</b> öffnet sich die Übersicht. Ab jetzt sendet BelegBot neue Rechnungen von selbst an DATEV.</p>"},
+ {k:"Im Alltag",t:"Die Übersicht",img:"01-uebersicht",p:"<p>Hier sehen Sie auf einen Blick, ob alles läuft, wann zuletzt abgerufen wurde und wie viele Belege diesen Monat an DATEV gingen.</p><p>Mit <b>„Jetzt senden“</b> stoßen Sie einen Abruf von Hand an. Die Einstellungen erreichen Sie oben rechts über das Zahnrad.</p><div class='tipp'>Das war’s – mehr müssen Sie nicht tun.</div>"},
+ {k:"Aktualisieren",t:"Neue Version installieren",klein:1,img:"79-aktualisieren",hs:{l:68.1,t:92.6,w:14.8,h:5.9},p:"<p>Gibt es eine neue Version, sagt BelegBot oben in der Übersicht Bescheid. Klicken Sie dort auf <b>„Herunterladen und installieren“</b>, der Rest läuft fast von selbst.</p><p>Starten Sie den neuen Installer selbst, sehen Sie dieses Fenster. Klicken Sie auf <b>„Aktualisieren“</b>. Ihre Einstellungen, Kennwörter und die Liste der gesendeten Belege bleiben erhalten.</p>"},
+ {k:"Reparieren",t:"BelegBot reparieren",klein:1,img:"80-reparieren",hs:{l:68.1,t:92.6,w:14.8,h:5.9},p:"<p>Startet BelegBot nicht mehr oder verhält es sich merkwürdig? Starten Sie den <b>Installer</b> einfach noch einmal und klicken Sie auf <b>„Reparieren“</b>.</p><p>Das Programm wird dabei erneuert. Ihre Einstellungen, Kennwörter und die Liste der gesendeten Belege bleiben erhalten.</p>"},
+ {k:"Reparieren",t:"Reparatur abschließen",klein:1,img:"81-repariert",hs:{l:68.1,t:92.6,w:14.8,h:5.9},p:"<p>Lassen Sie <b>„BelegBot starten“</b> angehakt und klicken Sie auf <b>„Fertigstellen“</b>. BelegBot öffnet sich und arbeitet weiter wie vorher.</p>"},
+ {k:"Entfernen",t:"BelegBot deinstallieren",img:"90-apps",m:[{l:94.5,t:29.6,w:3.4,h:42.3}],p:"<p>Falls Sie BelegBot nicht mehr brauchen: Öffnen Sie in Windows <b>Einstellungen → Apps → Installierte Apps</b> und suchen Sie <b>BelegBot</b>. Klicken Sie auf die drei Punkte und dann auf <b>„Deinstallieren“</b>.</p>"},
+ {k:"Entfernen",t:"Entfernen bestätigen",schmal:1,img:"91-entfernen",hs:{l:52.1,t:77.0,w:22.0,h:17.8},p:"<p>Klicken Sie auf <b>„Ja“</b>. Ihre Einstellungen sind damit noch nicht gelöscht, danach fragt BelegBot extra.</p>"},
+ {k:"Entfernen",t:"Einstellungen behalten?",klein:1,img:"92-behalten",hs:{l:54.8,t:77.2,w:14.0,h:5.8},p:"<p><b>„Ja“</b> ist die sichere Wahl: Installieren Sie BelegBot später wieder, geht es dort weiter, wo Sie aufgehört haben.</p><div class='warn' role='note'><b>⚠ „Nein“ löscht alles:</b> Einstellungen, gespeicherte Kennwörter und die Liste der gesendeten Belege. BelegBot weiß danach nicht mehr, was schon in DATEV ist.</div><p>Belege, die schon in DATEV Unternehmen online sind, bleiben dort in jedem Fall erhalten.</p>"},
+ {k:"Entfernen",t:"BelegBot ist entfernt",schmal:1,img:"93-entfernt",hs:{l:75.3,t:77.6,w:21.2,h:17.1},p:"<p>Klicken Sie auf <b>„OK“</b>. Das Programm, die Symbole und der automatische Start mit Windows sind jetzt weg.</p>"}
+];
+const $=id=>document.getElementById(id);
+let i=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function liste(){
+  let last="",h="";
+  S.forEach((s,n)=>{
+    if(s.k!==last){h+=`<li class="kap">${esc(s.k)}</li>`;last=s.k}
+    h+=`<li><button data-n="${n}" class="${n<i?'done':''}" ${n===i?'aria-current="step"':''}><span class="n">${n<i?'✓':n+1}</span>${esc(s.t)}</button></li>`;
+  });
+  $("liste").innerHTML=h;
+}
+function zeige(n){
+  i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+  $("wo").textContent=`${s.k} · Schritt ${i+1} von ${S.length}`;
+  $("titel").textContent=s.t;
+  $("text").innerHTML=s.p;
+  $("shot").classList.toggle("klein",!!s.klein);$("shot").classList.toggle("mittel",!!s.mittel);$("shot").classList.toggle("schmal",!!s.schmal);
+  $("shot").innerHTML=s.img
+    ?`<img src="img/${s.img}.png" alt="Bildschirm: ${esc(s.t)}">`+(s.m||[]).map((m,n)=>`<span class="marke" aria-hidden="true" style="left:${m.l}%;top:${m.t}%;width:${m.w}%;height:${m.h}%">${s.m.length>1?`<b>${n+1}</b>`:""}</span>`).join("")+(s.hs?`<button class="hot" aria-label="Hier klicken – weiter" style="left:${s.hs.l}%;top:${s.hs.t}%;width:${s.hs.w}%;height:${s.hs.h}%"></button>`:"")
+    :s.html;
+  const hot=$("shot").querySelector(".hot");if(hot)hot.onclick=()=>zeige(i+1);
+  $("zur").disabled=i===0;
+  $("vor").textContent=i===S.length-1?"Von vorn":"Weiter";
+  $("fort").style.width=((i+1)/S.length*100)+"%";
+  liste();
+  try{if(location.hash!=="#schritt-"+(i+1))history.replaceState(null,"","#schritt-"+(i+1))}catch{} // in eingebetteten Vorschauen gesperrt
+}
+$("zur").onclick=()=>zeige(i-1);
+$("vor").onclick=()=>zeige(i===S.length-1?0:i+1);
+$("liste").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(b)zeige(+b.dataset.n)});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")zeige(i+1);if(e.key==="ArrowLeft")zeige(i-1)});
+const start=()=>{const m=/^#schritt-(\d+)$/.exec(location.hash);zeige(m?+m[1]-1:0)};
+addEventListener("hashchange",start);
+start();
+}
+</script>
+</body>
+</html>

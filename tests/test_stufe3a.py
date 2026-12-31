@@ -371,7 +371,7 @@ def test_script_never_clears_a_foreign_folder(tmp_path, build):
 
 # ---------- Texte und Version ----------
 def test_update_hint_names_the_templates_too():
-    assert neuerungen.erster_satz(cfg.VERSION) == HINWEIS
+    assert neuerungen.erster_satz("0.20.0") == HINWEIS
     text = (ROOT / "belegbot" / "data" / "neuerungen.json").read_text(encoding="utf-8")
     assert "Rechnungen von Absendern, die Sie festgelegt haben, automatisch" not in text
 
@@ -390,8 +390,8 @@ def test_liability_text_is_unchanged():
 
 
 def test_version():
-    assert cfg.VERSION == "0.20.0"
-    assert 'version = "0.20.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.1"
+    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.20.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.0" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
-    assert "(Version 0.20.0)" in (ROOT / "DATENSCHUTZ.md").read_text(encoding="utf-8")
+    assert "Stand 0.20.1" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
+    assert "(Version 0.20.1)" in (ROOT / "DATENSCHUTZ.md").read_text(encoding="utf-8")

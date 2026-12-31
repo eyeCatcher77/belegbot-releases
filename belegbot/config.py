@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 APP_NAME = "BelegBot"
-VERSION = "0.20.0"
+VERSION = "0.20.1"
 KEYRING_SERVICE = "BelegBot"
 CONFIG_SCHEMA = 2
 # Öffentliche Schlüssel für Updates (2v): Hauptschlüssel, Ersatzschlüssel, je 64 Zeichen 0-9 und a-f. Jeder allein genügt.

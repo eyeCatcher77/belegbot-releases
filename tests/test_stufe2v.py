@@ -394,7 +394,8 @@ def ordner(tmp_path):
     """Release-Ordner, wie ihn release-paket.ps1 ohne Unterschrift hinterlässt."""
     ziel = tmp_path / "release"
     ziel.mkdir()
-    (ziel / "BelegBot-Setup-99.0.0.exe").write_bytes(PAKET)
+    for name in ("BelegBot-Setup-99.0.0.exe", "BelegBot-Setup-win64.exe"):                 # gleiche Kopie seit 3d
+        (ziel / name).write_bytes(PAKET)
     angaben = {**GUT, "sha256": hashlib.sha256(PAKET).hexdigest(), "groesse": len(PAKET)}
     (ziel / "angaben.json").write_bytes(json.dumps(angaben, indent=1).encode())
     return ziel
@@ -729,7 +730,7 @@ def test_guide_for_laymen_is_complete():
 
 
 def test_version():
-    assert cfg.VERSION == "0.20.0"
-    assert 'version = "0.20.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.1"
+    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.18.0" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.0" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
+    assert "Stand 0.20.1" in (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")

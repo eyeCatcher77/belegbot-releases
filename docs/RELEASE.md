@@ -66,14 +66,14 @@ Die Dateien mit der Endung `.belegbotkey` nie in den Projektordner, einzeln in e
 
 ## Je Version
 
-Im Beispiel ist `0.20.0` die neue Version.
+Im Beispiel ist `0.20.1` die neue Version.
 
 1. Version in `belegbot/config.py` **und** `pyproject.toml` erhöhen, CHANGELOG ergänzen. In `belegbot\data\neuerungen.json` ganz oben einen Eintrag für die neue Version einfügen; ihn sehen die Nutzer unter „Was ist neu?“:
 
    ```json
    {
-     "version": "0.20.0",
-     "datum": "2026-12-30",
+     "version": "0.20.1",
+     "datum": "2026-12-31",
      "saetze": [
        "Der erste Satz ist zugleich der kurze Text im Update-Hinweis.",
        "Zwei bis fünf kurze Sätze für Laien, je höchstens 180 Zeichen, ohne HTML und ohne Links."
@@ -81,7 +81,7 @@ Im Beispiel ist `0.20.0` die neue Version.
    },
    ```
 
-   Danach Tests laufen lassen und committen. Fehlt der Eintrag, bricht `release-paket.ps1` ab.
+   Sehen Fenster jetzt anders aus, auch die Anleitung erneuern (Abschnitt „Anleitung aktualisieren“). Danach Tests laufen lassen und committen. Fehlt der Eintrag, bricht `release-paket.ps1` ab.
 2. BelegBot beenden, falls es aus `dist` läuft, und bauen:
 
    ```powershell
@@ -100,25 +100,45 @@ Im Beispiel ist `0.20.0` die neue Version.
 
    Als kurzen Update-Hinweis nimmt das Skript den ersten Satz aus `neuerungen.json`. Für einen anderen Text `-Hinweis "Kurzer Satz, was neu ist."` ergänzen.
 
-   Ergebnis in `C:\Projekte\BelegBot\build\release-0.20.0`: `BelegBot-Setup-0.20.0.exe` und `angaben.json`. Für einen anderen Build-Ordner `-Build C:\Projekte\BelegBot\build\dist-2z\BelegBot` ergänzen. Nur zum Ausprobieren gibt es `-Testpaket`; ein Testpaket lässt sich nicht unterschreiben und darf nicht veröffentlicht werden.
+   Ergebnis in `C:\Projekte\BelegBot\build\release-0.20.1`: `BelegBot-Setup-0.20.1.exe`, `BelegBot-Setup-win64.exe` und `angaben.json`. Die beiden Installer sind Byte für Byte gleich: Die Update-Suche nutzt den Namen mit Version, Startseite und Anleitung verlinken fest auf `BelegBot-Setup-win64.exe`. Für einen anderen Build-Ordner `-Build C:\Projekte\BelegBot\build\dist-3d\BelegBot` ergänzen. Nur zum Ausprobieren gibt es `-Testpaket`; ein Testpaket lässt sich nicht unterschreiben und darf nicht veröffentlicht werden.
 5. Installer auf einem Testrechner von Hand ausführen (Liste unten).
 6. **Unterschreiben.** Zuerst den Hauptschlüssel bereitlegen. KeePassXC: Datenbank öffnen und den Anhang als `C:\Schluessel\haupt.belegbotkey` speichern. USB-Stick: einstecken und im Befehl `E:\haupt.belegbotkey` schreiben.
 
    ```powershell
-   C:\Projekte\BelegBot\.venv\Scripts\python.exe C:\Projekte\BelegBot\scripts\update_schluessel.py unterschreiben --schluessel C:\Schluessel\haupt.belegbotkey C:\Projekte\BelegBot\build\release-0.20.0
+   C:\Projekte\BelegBot\.venv\Scripts\python.exe C:\Projekte\BelegBot\scripts\update_schluessel.py unterschreiben --schluessel C:\Schluessel\haupt.belegbotkey C:\Projekte\BelegBot\build\release-0.20.1
    ```
 
-   Das Skript zeigt Version, Datei und SHA-256 und rechnet die Prüfsumme des Installers selbst nach. Stimmt alles, das Kennwort eingeben. Danach liegt `version.json` im Ordner. Zum Schluss die gespeicherte Schlüsseldatei mit Umschalt+Entf wieder löschen und die Datenbank sperren, oder den Stick abziehen.
+   Das Skript zeigt Version, Datei und SHA-256 und rechnet die Prüfsumme beider Installer selbst nach. Fehlt `BelegBot-Setup-win64.exe` oder ist sie anders, bricht es ab. Stimmt alles, das Kennwort eingeben. Danach liegt `version.json` im Ordner. Zum Schluss die gespeicherte Schlüsseldatei mit Umschalt+Entf wieder löschen und die Datenbank sperren, oder den Stick abziehen.
 7. **Prüfen.** Es muss „In Ordnung“ erscheinen:
 
    ```powershell
-   C:\Projekte\BelegBot\.venv\Scripts\python.exe C:\Projekte\BelegBot\scripts\update_schluessel.py pruefen C:\Projekte\BelegBot\build\release-0.20.0
+   C:\Projekte\BelegBot\.venv\Scripts\python.exe C:\Projekte\BelegBot\scripts\update_schluessel.py pruefen C:\Projekte\BelegBot\build\release-0.20.1
    ```
-8. **Quelltext zuerst.** Den Stand, aus dem das Paket gebaut ist, wie in [VEROEFFENTLICHUNG.md](VEROEFFENTLICHUNG.md) beschrieben als einen Commit in das öffentliche Repository bringen und pushen. Danach dort keinen weiteren Commit vor dem Release: Der Tag soll genau auf diesen Commit zeigen.
-9. **Hochladen.** Den Befehl `gh release create …`, den das Unterschreiben am Ende ausgegeben hat, prüfen und ausführen. Alternativ auf GitHub „Draft a new release“: Tag `v0.20.0`, `BelegBot-Setup-0.20.0.exe` und `version.json` anhängen (nicht `angaben.json`), „Set as the latest release“ angehakt, nicht „pre-release“. Dem Befehl `--target <voller Commit-Hash>` anhängen, im Browser unter „Target“ den Commit wählen; der Hash kommt aus `git -C C:\Projekte\belegbot-releases rev-parse HEAD`.
-10. Adresse oben im Browser öffnen: Es muss die neue `version.json` kommen.
+8. **Quelltext zuerst.** Den Stand, aus dem das Paket gebaut ist, wie in [VEROEFFENTLICHUNG.md](VEROEFFENTLICHUNG.md) beschrieben als einen Commit in das öffentliche Repository bringen und pushen. Danach dort keinen weiteren Commit vor dem Release: Der Tag soll genau auf diesen Commit zeigen. **Nach dem Push sofort mit Schritt 9 weitermachen:** Der Download-Link auf Startseite und Anleitung geht erst, wenn ein Release mit `BelegBot-Setup-win64.exe` veröffentlicht ist. Ein Release ohne diese Datei macht ihn kaputt.
+9. **Hochladen.** Den Befehl `gh release create …`, den das Unterschreiben am Ende ausgegeben hat, prüfen und ausführen. Alternativ auf GitHub „Draft a new release“: Tag `v0.20.1`, `BelegBot-Setup-0.20.1.exe`, `BelegBot-Setup-win64.exe` und `version.json` anhängen (nicht `angaben.json`), „Set as the latest release“ angehakt, nicht „pre-release“. Dem Befehl `--target <voller Commit-Hash>` anhängen, im Browser unter „Target“ den Commit wählen; der Hash kommt aus `git -C C:\Projekte\belegbot-releases rev-parse HEAD`.
+10. Adresse oben im Browser öffnen: Es muss die neue `version.json` kommen. Danach auf der Startseite „BelegBot für Windows herunterladen“ anklicken: Der Download muss starten.
 
 Dateien eines Releases nachträglich nicht austauschen, sonst passt die Prüfsumme nicht mehr. Bei einem Fehler eine neue Version veröffentlichen.
+
+## Anleitung aktualisieren
+
+Die Anleitung mit Bildern liegt als Quelle in `anleitung` (`index.html` und der Ordner `img`). `docs\index.html` ist das fertige Ergebnis mit eingebetteten Bildern, GitHub Pages zeigt diese Datei. Sie nie von Hand ändern.
+
+1. Texte in `anleitung\index.html` ändern, Bilder in `anleitung\img` unter demselben Namen und in derselben Größe ersetzen. Nur Musterdaten zeigen, nie den Bildschirm eines echten Arbeitsplatzes.
+2. Hat sich in einem Bild ein Knopf verschoben, die Stellen `hs` („Hier klicken“) und `m` (Rahmen) des Schritts anpassen. Es sind Prozentwerte: `l` und `t` für links und oben, `w` und `h` für Breite und Höhe.
+3. Ergebnis bauen:
+
+   ```powershell
+   C:\Projekte\BelegBot\.venv\Scripts\python.exe C:\Projekte\BelegBot\anleitung\bauen.py C:\Projekte\BelegBot\docs\index.html
+   ```
+4. `docs\index.html` im Browser öffnen und jeden geänderten Schritt ansehen.
+5. In `scripts\freigabeliste.txt` die Prüfsumme von `docs\index.html` und von jedem ersetzten Bild eintragen, klein geschrieben:
+
+   ```powershell
+   (Get-FileHash C:\Projekte\BelegBot\docs\index.html).Hash.ToLower()
+   ```
+
+Die Tests bauen die Anleitung neu und vergleichen sie mit `docs\index.html`. Die Zeile `docs/index.html -text` in `.gitattributes` muss bleiben, sonst ändert Git unter Windows die Zeilenenden und die Prüfsumme passt nicht mehr.
 
 ## Wenn ein Schlüssel verloren geht
 
@@ -159,9 +179,9 @@ Unterschrieben sind die Zeile `BelegBot-Update-v1` mit Zeilenumbruch und direkt 
 
 ```json
 {
-  "version": "0.20.0",
-  "datum": "2026-12-30",
-  "installer_url": "https://github.com/eyeCatcher77/belegbot-releases/releases/download/v0.20.0/BelegBot-Setup-0.20.0.exe",
+  "version": "0.20.1",
+  "datum": "2026-12-31",
+  "installer_url": "https://github.com/eyeCatcher77/belegbot-releases/releases/download/v0.20.1/BelegBot-Setup-0.20.1.exe",
   "sha256": "64 Zeichen, 0-9 und a-f",
   "groesse": 123456789,
   "hinweis": "Kurzer Satz, was neu ist."
@@ -170,14 +190,14 @@ Unterschrieben sind die Zeile `BelegBot-Update-v1` mit Zeilenumbruch und direkt 
 
 Alle Felder sind Pflicht; `hinweis` darf leer sein und wird nach 500 Zeichen gekürzt. `version.json` ist höchstens 16 KB groß, der Installer höchstens 300 MB. Unbekannte Felder in den Angaben werden ignoriert, doppelte Felder machen die Datei ungültig.
 
-## Update ausprobieren (0.20.0 → 0.20.1)
+## Update ausprobieren (0.20.1 → 0.20.2)
 
 Auf einem Testrechner oder in einem Test-Benutzerkonto, nicht auf dem Arbeitsplatz mit echten Postfächern:
 
-1. 0.20.0 wie oben veröffentlichen und auf dem Testrechner installieren.
-2. Version auf 0.20.1 setzen, bauen, Paket erzeugen, unterschreiben, veröffentlichen.
-3. Auf dem Testrechner: Einstellungen → „Betrieb“ → „Jetzt nach Updates suchen“. Danach muss die Übersicht „Version 0.20.1 ist verfügbar“ zeigen.
-4. „Herunterladen und installieren“, Rückfrage bejahen. BelegBot endet, der Installer läuft, BelegBot 0.20.1 startet wieder.
+1. 0.20.1 wie oben veröffentlichen und auf dem Testrechner installieren.
+2. Version auf 0.20.2 setzen, bauen, Paket erzeugen, unterschreiben, veröffentlichen.
+3. Auf dem Testrechner: Einstellungen → „Betrieb“ → „Jetzt nach Updates suchen“. Danach muss die Übersicht „Version 0.20.2 ist verfügbar“ zeigen.
+4. „Herunterladen und installieren“, Rückfrage bejahen. BelegBot endet, der Installer läuft, BelegBot 0.20.2 startet wieder.
 
 Prüfliste:
 

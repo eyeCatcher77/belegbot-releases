@@ -1,5 +1,19 @@
 # Versionshinweise
 
+## 0.20.1 – 2026-12-31 (Stufe 3d, Anleitung mit Bildern, fester Download-Link)
+
+**Auf der Projektseite gibt es jetzt eine Anleitung mit Bildern zum Durchklicken.** An der Bedienung von BelegBot ändert sich nichts.
+
+### Neu
+- Anleitung unter https://eyecatcher77.github.io/belegbot-releases/: installieren, einrichten, aktualisieren, reparieren und entfernen. Die Quelle liegt in `anleitung/`, `docs/index.html` ist das Ergebnis von `anleitung/bauen.py`.
+- Startseite und Anleitung verlinken fest auf den neuesten Installer, ohne Versionsnummer im Link.
+- `DATENSCHUTZ.md` sagt, was mit E-Mails an die Kontaktadresse geschieht.
+
+### Intern
+- `scripts/release-paket.ps1` legt neben dem Installer eine gleiche Kopie `BelegBot-Setup-win64.exe` ab. `scripts/update_schluessel.py` bricht ab, wenn sie fehlt oder anders ist, und nennt sie im Befehl zum Hochladen. Die Update-Suche nutzt weiter den Namen mit Version.
+- `.gitattributes`: Git wandelt die Zeilenenden von `docs/index.html` nicht um, damit die Prüfsumme in der Freigabeliste passt.
+- Die Programmbilder der Anleitung und zwei Bilder der Startseite sind neu, alle mit denselben Musterdaten.
+
 ## 0.20.0 – 2026-12-30 (Stufen 3a bis 3c, Microsoft Store vorbereitet, Quelltext öffentlich)
 
 **BelegBot lässt sich jetzt als Paket für den Microsoft Store zusammenstellen.** Im Store ist es noch nicht, und an der Installer-Fassung ändert sich nichts.

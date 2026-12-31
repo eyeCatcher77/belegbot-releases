@@ -100,10 +100,10 @@ def test_first_entry_is_the_released_text():
 
 
 def test_version():
-    assert cfg.VERSION == "0.20.0" and 'version = "0.20.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.1" and 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "## 0.19.1" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     technik = (ROOT / "docs" / "TECHNIK.md").read_text(encoding="utf-8")
-    assert "Stand 0.20.0" in technik and "Prüfschlüssel für Updates noch fehlt" not in technik
+    assert "Stand 0.20.1" in technik and "Prüfschlüssel für Updates noch fehlt" not in technik
 
 
 def test_guide_has_the_password_manager_way_and_full_paths():

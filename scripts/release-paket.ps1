@@ -6,7 +6,9 @@
   1. prueft den Build-Ordner und dass seine Version zu belegbot\config.py passt,
   2. ruft Inno Setup (ISCC.exe) mit installer\belegbot.iss auf,
   3. berechnet SHA-256 und Groesse, schreibt angaben.json und liest sie mit derselben Pruefung wie BelegBot zurueck,
-  4. nennt den Befehl zum Unterschreiben. Erst scripts\update_schluessel.py macht daraus version.json und nennt danach
+  4. legt daneben eine gleiche Kopie BelegBot-Setup-win64.exe ab. Auf diesen Namen ohne Version zeigen Startseite und
+     Anleitung; die Update-Suche nutzt weiter den Namen mit Version,
+  5. nennt den Befehl zum Unterschreiben. Erst scripts\update_schluessel.py macht daraus version.json und nennt danach
      den Befehl zum Hochladen. Ausgefuehrt wird beides nur von Hand, siehe docs\RELEASE.md.
 
   Der Installer wird nur erzeugt, nie gestartet. Ohne Inno Setup endet das Skript mit Exit 2 und nennt den Befehl
@@ -133,9 +135,10 @@ $Ausgabe = Resolve-Voll $Ausgabe
 [System.IO.Directory]::CreateDirectory($Ausgabe) | Out-Null
 $name = "BelegBot-Setup-$Version.exe"
 $installer = Join-Path $Ausgabe $name
+$kopie = Join-Path $Ausgabe "BelegBot-Setup-win64.exe"      # steht auch in scripts\update_schluessel.py
 $json = Join-Path $Ausgabe "angaben.json"
 $marke = Join-Path $Ausgabe "TESTPAKET.txt"
-foreach ($alt in @($installer, $json, $marke, (Join-Path $Ausgabe "version.json"))) { if (Test-Path -LiteralPath $alt) { Remove-Item -LiteralPath $alt -Force } }
+foreach ($alt in @($installer, $kopie, $json, $marke, (Join-Path $Ausgabe "version.json"))) { if (Test-Path -LiteralPath $alt) { Remove-Item -LiteralPath $alt -Force } }
 & $Iscc "/DVersion=$Version" "/DQuelle=$Build" "/DAusgabe=$Ausgabe" (Join-Path $repo "installer\belegbot.iss")
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup ist fehlgeschlagen (Exit $LASTEXITCODE)." }
 if (-not (Test-Path -LiteralPath $installer -PathType Leaf)) { throw "Installer fehlt: $installer" }
@@ -167,8 +170,12 @@ if ($LASTEXITCODE -ne 0) {
     throw "angaben.json besteht die Pruefung von BelegBot nicht und wurde geloescht."
 }
 
+# 5. Gleiche Datei unter festem Namen, fuer den Download-Link ohne Version; geprueft wird sie in update_schluessel.py
+Copy-Item -LiteralPath $installer -Destination $kopie
+
 Write-Output ""
 Write-Output "Fertig: $installer"
+Write-Output "        $kopie (gleiche Datei)"
 Write-Output "        $json"
 Write-Output "SHA-256 $summe, $groesse Bytes"
 Write-Output ""

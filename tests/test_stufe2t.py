@@ -478,7 +478,15 @@ def test_no_datev_graphics_in_the_repository():
                       "pfeil_runter.svg", "punkt.svg", "sonne.svg", "zahnrad.svg",       # neue Grafik: Marke prüfen
                       # Startseite (3b), angesehen: DATEV nur als Wort, kein Logo
                       "belegbot-github.png", "ablauf.png", "assistent-postfach.png", "entscheidung.png", "probelauf.png",
-                      "start.png"}
+                      "start.png",
+                      # Anleitung (3d), angesehen: Fenster von BelegBot, vom Installer und von Windows, kein Logo von DATEV
+                      "01-uebersicht.png", "32-probelauf.png", "50-setup-symbol.png", "51-setup-bereit.png",
+                      "52-setup-fertig.png", "60-assistent-willkommen.png", "61-assistent-kennwort.png",
+                      "62-assistent-firma.png", "63-assistent-postfach.png", "64-assistent-ziel.png",
+                      "65-assistent-absender.png", "66-assistent-probelauf.png", "67-assistent-betrieb.png",
+                      "68-assistent-fertig.png", "69-erechnungspostfach.png", "79-aktualisieren.png",
+                      "80-reparieren.png", "81-repariert.png", "90-apps.png", "91-entfernen.png", "92-behalten.png",
+                      "93-entfernt.png"}
     for name in (d for d in dateien if d.endswith(".svg")):
         assert "datev" not in (ROOT / name).read_text(encoding="utf-8").lower()
 
@@ -494,5 +502,5 @@ def test_stichtag_tests_survive_midnight(tmp_path):
 
 
 def test_version():
-    assert cfg.VERSION == "0.20.0"
-    assert 'version = "0.20.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert cfg.VERSION == "0.20.1"
+    assert 'version = "0.20.1"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")

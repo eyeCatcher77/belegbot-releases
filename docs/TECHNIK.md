@@ -4,7 +4,7 @@
 
 BelegBot sendet Rechnungs-Mails automatisch an die Upload-Mail-Adresse von DATEV Unternehmen online (DUo). Rechnungen, die nur als Text in der Mail stehen (z. B. Abo-Rechnungen), wandelt er vorher in ein PDF um.
 
-Stand 0.20.0, Änderungen in [CHANGELOG.md](../CHANGELOG.md). Der kurze Einstieg mit Download steht auf der [Startseite](../README.md).
+Stand 0.20.1, Änderungen in [CHANGELOG.md](../CHANGELOG.md). Der kurze Einstieg mit Download steht auf der [Startseite](../README.md).
 
 ## Welches Postfach?
 

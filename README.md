@@ -6,7 +6,7 @@ BelegBot sucht in Ihrem Rechnungspostfach nach Rechnungen und sendet sie an DATE
 
 **Keine offizielle DATEV-Software.** BelegBot ist ein privates Hobbyprojekt, kostenlos und ohne Gewähr.
 
-### [⬇ BelegBot 0.20.0 für Windows herunterladen](https://github.com/eyeCatcher77/belegbot-releases/releases/download/v0.20.0/BelegBot-Setup-0.20.0.exe)
+### [⬇ BelegBot für Windows herunterladen](https://github.com/eyeCatcher77/belegbot-releases/releases/latest/download/BelegBot-Setup-win64.exe)
 
 Installer für Windows 10 und 11 (64 Bit), 48 MB. Der Download startet sofort. [Alle Versionen](https://github.com/eyeCatcher77/belegbot-releases/releases)
 
