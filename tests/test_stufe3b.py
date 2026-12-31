@@ -20,6 +20,7 @@ from tests.test_stufe2d1 import GEHEIM, _commit, _git, repo  # noqa: F401 – Fi
 
 ROOT = Path(__file__).resolve().parents[1]
 ADRESSE = "https://github.com/eyeCatcher77/belegbot-releases"
+SEITE = "https://eyecatcher77.github.io/belegbot-releases/"          # GitHub Pages, zeigt docs/index.html
 
 
 def _text(name: str) -> str:
@@ -49,7 +50,7 @@ def test_start_page_links_and_images_exist():
             "bilder/probelauf.png"} <= set(lokal)
     versioniert = set(_dateien())
     assert [z for z in lokal if z not in versioniert] == []
-    assert all(z.startswith((ADRESSE, "https://www.paypal.com/")) for z in ziele if z.startswith("https://"))
+    assert all(z.startswith((ADRESSE, SEITE, "https://www.paypal.com/")) for z in ziele if z.startswith("https://"))
     assert text.count(cfg.HAFTUNGSHINWEIS) == 1 and cfg.MARKENHINWEIS in text
 
 

@@ -10,6 +10,10 @@ BelegBot sucht in Ihrem Rechnungspostfach nach Rechnungen und sendet sie an DATE
 
 Installer für Windows 10 und 11 (64 Bit), 48 MB. Der Download startet sofort. [Alle Versionen](https://github.com/eyeCatcher77/belegbot-releases/releases)
 
+### [📖 Anleitung mit Bildern öffnen](https://eyecatcher77.github.io/belegbot-releases/)
+
+Zum Durchklicken: installieren, einrichten, aktualisieren und entfernen.
+
 ![Ablauf in drei Stationen: Die Rechnung kommt im Rechnungspostfach an. BelegBot findet und prüft sie auf Ihrem PC und macht aus reinem Mailtext ein PDF. Jedes PDF geht als eigene E-Mail an Ihre Upload-Adresse bei DATEV Unternehmen online.](bilder/ablauf.png)
 
 BelegBot läuft auf Ihrem PC und sendet über Ihr eigenes Postfach. Ihre E-Mails bleiben unverändert im Postfach.
@@ -38,7 +42,7 @@ Für bekannte Anbieter bringt BelegBot Vorlagen mit. Sie sind anfangs eingeschal
 
 ![Vier Schritte: Installieren, Einrichten, Probelauf ansehen, Laufen lassen.](bilder/start.png)
 
-Ein Assistent führt Sie durch die Einrichtung:
+Ein Assistent führt Sie durch die Einrichtung. Jeden Schritt zeigt die [Anleitung mit Bildern](https://eyecatcher77.github.io/belegbot-releases/#schritt-6).
 
 ![Der Assistent beim Schritt „Postfach“, mit dem Hinweis, kein privates Postfach zu verbinden. Die Adresse im Bild ist erfunden.](bilder/assistent-postfach.png)
 
