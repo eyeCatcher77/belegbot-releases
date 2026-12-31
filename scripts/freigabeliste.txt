@@ -14,6 +14,7 @@
 *.yml
 .githooks/commit-msg
 .githooks/pre-commit
+.gitattributes
 .gitignore
 LICENSE
 NOTICE
